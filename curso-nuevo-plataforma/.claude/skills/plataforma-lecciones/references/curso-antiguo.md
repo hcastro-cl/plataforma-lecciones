@@ -57,7 +57,8 @@ No son errores de la lección, y no hay que «arreglarlos»:
 **Una lección primero, completa y revisada por la persona; después las demás.** En la primera se deciden el aspecto de la portada, el
 trato, la notación y cuánto se reorganiza; corregirlo en una es fácil y en veinte, no. Anote lo decidido en `plan.md`.
 
-Para cada lección siga [convertir.md](convertir.md): ahí se pregunta la duración y si se quiere la conversión completa o solo el formato. Además:
+Para cada lección siga [convertir.md](convertir.md): ahí se pregunta la duración, si se quiere la conversión completa o solo el formato, y si van
+un desafío de cierre y práctica por cuenta propia. Además:
 
 1. Una lección del curso antiguo puede ser una **página completa** (`<html>`, `<head>`, `<body>`, scripts de Reveal.js). La nueva es solo
    las tres líneas del comienzo y `<div class="slides">…</div>`. Quite el resto, salvo los scripts de GeoGebra que use.

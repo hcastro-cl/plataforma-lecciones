@@ -36,9 +36,13 @@ Antes de cada definición, teorema, propiedad, herramienta o tabla, **una frase 
 ## 5. Talleres, desafío y práctica
 
 - **Talleres:** 1 o 2 preguntas (3 si son rápidas), intercalados justo después de lo que practican.
-- **Cierre:** **una** pregunta desafiante que use lo aprendido de un modo nuevo: demostrar, decidir si una afirmación es
+- **Desafío de cierre (opcional):** **una** pregunta desafiante que use lo aprendido de un modo nuevo: demostrar, decidir si una afirmación es
   cierta, comparar dos modelos. No un ejercicio más largo.
-- **Práctica por cuenta propia:** todo lo demás. Si un taller tiene demasiadas preguntas, sobran aquí.
+- **Práctica por cuenta propia (opcional):** todo lo demás. Si un taller tiene demasiadas preguntas, las que sobran van aquí.
+
+**El desafío y la práctica van solo si la persona los quiere: pregúnteselo** (SKILL.md, sección 2). Sin desafío, reparta su tiempo entre
+los temas y los talleres, y quite sus dos líneas de «Tiempos sugeridos». Sin práctica, no quedan ejercicios sueltos: si sobran, pregunte
+si van a una guía o se quitan.
 
 ## 6. Tiempos (formato nuevo)
 
@@ -52,7 +56,7 @@ Primero, la duración que dijo la persona (SKILL.md, sección 2). El reparto es 
 
 Para otra duración: exposición, entre 62 % y 75 %.
 
-- Separe en la lista el trabajo y la revisión de cada taller, y el intento y la solución del desafío. Así se puede comprobar
+- Separe en la lista el trabajo y la revisión de cada taller y, si hay desafío, su intento y su solución. Así se puede comprobar
   el reparto.
 - Estime 2 a 5 minutos por pregunta, y 5 a 10 para revisar un taller de 4 preguntas.
 - Si no cabe, **quite preguntas; no achique los tiempos**: un tiempo irreal no le sirve al profesor.

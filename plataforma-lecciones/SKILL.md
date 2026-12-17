@@ -58,8 +58,17 @@ talleres caben.
 - En un cambio puntual no hace falta preguntar: se mantiene la duración escrita en «Tiempos sugeridos», salvo que el cambio
   altere los tiempos.
 
+**Desafío y práctica: pregunte si van.** El desafío de cierre y «Sigue practicando por tu cuenta» son **opcionales**, y los decide la
+persona. Pregunte por cada uno en el mismo mensaje que la duración: «¿Quiere cerrar con un desafío? ¿Y agregar ejercicios para que
+practiquen por su cuenta?». Puede recomendarlos en una frase (el desafío ocupa tiempo de la clase; la práctica, no), pero no los
+agregue sin respuesta ni insista si dice que no.
+
+- Si la persona dice que su respuesta vale para todo el curso, o `plan.md` ya dice sí o no, no repita la pregunta: diga qué hará.
+  Anote la decisión en `plan.md`, si lo hay.
+- En un cambio puntual, deje los que la lección ya tiene y no agregue los que no tiene.
+
 Para una lección nueva, mire [assets/clase999.html](assets/clase999.html) (un ejemplo corto y completo, con GeoGebra) y
-parta de [assets/clase-en-blanco.html](assets/clase-en-blanco.html), cambiando cada `NNN`. Los dos archivos vienen con esta
+parta de [assets/clase-en-blanco.html](assets/clase-en-blanco.html), cambiando cada `NNN` y borrando el desafío o la práctica si no van. Los dos archivos vienen con esta
 skill, no con la Plataforma. Si el curso ya tiene lecciones, use una de ellas como modelo. Para una
 diapositiva nueva, copie una parecida de la misma unidad y cambie **todos** sus `id`.
 

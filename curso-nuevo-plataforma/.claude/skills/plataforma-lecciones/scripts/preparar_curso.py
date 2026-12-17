@@ -111,6 +111,8 @@ def preparar(o):
 ## Datos
 
 - **Trato y notación:** [los del curso: «Determine» o «Determina», sin o sen, intervalos…]
+- **Desafío al cierre de cada clase:** [sí, no o según la lección]
+- **Ejercicios para practicar por su cuenta:** [sí, no o según la lección]
 - **Portadas:** un `portada.svg` por unidad. [colores y dibujo de cada una]
 
 ## Lecciones

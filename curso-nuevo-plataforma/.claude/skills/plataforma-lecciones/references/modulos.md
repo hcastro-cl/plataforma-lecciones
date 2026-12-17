@@ -29,9 +29,11 @@ Acuerde primero con el profesor y con el responsable de la Plataforma:
 1. **Programa y lista de lecciones:** contenidos mínimos, número y título de cada una, y una de ejercitación por unidad.
 2. **Duración:** la habitual de las clases del curso, hasta 120 minutos. Es solo un punto de partida: se pregunta otra vez en cada
    lección (SKILL.md, sección 2).
-3. **Formato:** el nuevo (`instmat`), con su propio `portada.svg` en cada unidad (dibujos-interactivos.md, sección 2). La
+3. **Desafío de cierre y práctica por cuenta propia:** son opcionales. Pregunte si los quiere en todas las lecciones, en ninguna o según cada
+   una, y anótelo en `plan.md`.
+4. **Formato:** el nuevo (`instmat`), con su propio `portada.svg` en cada unidad (dibujos-interactivos.md, sección 2). La
    Plataforma agrega el nombre del curso.
-4. **Quién lo verá:** facultad, carreras y clave del módulo.
+5. **Quién lo verá:** facultad, carreras y clave del módulo.
 
 Después:
 
@@ -78,7 +80,7 @@ paquete fuera con otra persona, no lo haga: sus cambios no se podrían integrar.
 - [ ] Avise al responsable qué archivos hay que **borrar a mano en el servidor**. El despliegue no borra, y el menú
       mostraría las lecciones antiguas junto a las nuevas.
 
-Al **unir** lecciones, no las pegue: elija qué cabe en la clase, pase el resto a «Sigue practicando por tu cuenta» y
+Al **unir** lecciones, no las pegue: elija qué cabe en la clase, pase el resto a «Sigue practicando por tu cuenta», si la lección lo lleva, y
 diga qué quitó.
 
 ## 5. Guías, talleres y evaluaciones

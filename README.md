@@ -56,7 +56,7 @@ lecciones no se ven con doble clic, pero se pueden preparar para editarlas y pas
 
    Su carpeta original no cambia. En la nueva, las lecciones se abren con doble clic.
 3. **Abra la carpeta nueva** en el asistente y empiece por una sola lección: «Pasa la clase 101 al formato nuevo.» Le preguntará
-   cuántos minutos dura y cuánto quiere reorganizar. Revísela antes de seguir con las demás.
+   cuántos minutos dura, cuánto quiere reorganizar y si agrega un desafío y ejercicios de práctica. Revísela antes de seguir con las demás.
 4. Al terminar, pida: «Prepara la entrega.» Queda una carpeta con solo lo que cambió, para enviar al responsable.
 
 No hace falta convertir el curso entero: las lecciones antiguas y las nuevas funcionan juntas. El detalle, también para quien recibe

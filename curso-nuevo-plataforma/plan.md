@@ -8,6 +8,8 @@ Complete lo que está entre corchetes. El asistente de IA lee este archivo antes
 - **Carreras y semestre:** [carreras]
 - **Duración habitual de una clase:** [minutos, hasta 120]. La de cada lección va en la tabla: puede ser distinta.
 - **Trato al estudiante:** tú (por ejemplo, «Calcula…») [o usted]
+- **Desafío al cierre de cada clase:** [sí, no o según la lección]
+- **Ejercicios para practicar por su cuenta:** [sí, no o según la lección]
 - **Qué saben los estudiantes al empezar:** [contenidos previos]
 - **Notación del curso:** [por ejemplo: decimales con coma; intervalos como ]a, b[ o (a, b)]
 

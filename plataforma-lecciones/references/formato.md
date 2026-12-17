@@ -149,6 +149,8 @@ Solo si no cabe, quítela de ahí y póngala en la siguiente. Fuera del bloque p
 
 ## 7. Desafío y práctica
 
+Los dos son opcionales: pregunte antes si van (SKILL.md, sección 2).
+
 - «Cierre: un desafío»: bloque `challenge`.
 - «Sigue practicando por tu cuenta (k de n)»: bloque `exercises` (no `taller`), sin tiempo, con sus soluciones plegadas.
 

@@ -269,7 +269,7 @@ def revisar(ruta, minutos=None):
     if talleres and any(n.tag == "div" and "solution" in n.clases for n in nodos):
         error(0, 'una lección con talleres no puede tener <div class="solution">')
     if not any("challenge" in n.clases for n in nodos):
-        aviso(0, "no hay un desafío de cierre (bloque challenge)")
+        aviso(0, "no hay desafío de cierre: es opcional, lo decide el profesor")
 
     tiempos = next((n for n in nodos if n.id == "distribucion-tiempo"), None)
     if tiempos is None:
