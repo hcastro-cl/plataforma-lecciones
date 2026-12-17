@@ -67,7 +67,6 @@ Se agrega:
   queda justa.
 - **Portada:** si la unidad no tiene `portada.svg`, créelo (dibujos-interactivos.md, sección 2). Si lo tiene, la lección lo usa
   sola.
-- **El registro** de los tiempos en `lesson-audience.json` (repositorio.md, sección 2). Sin él, los estudiantes los ven.
 
 ## 4. Solo formato
 
@@ -84,15 +83,14 @@ tiempos:
 - lo que la persona pida además: más soluciones, un dibujo, acortar un texto, un ejercicio nuevo.
 
 **Los tiempos:** si la diapositiva de contenidos no existe, agréguela. Calcúlelos con el contenido real y muéstrele las cuentas a la
-persona si no alcanza la clase. Regístrelos en `lesson-audience.json` (repositorio.md, sección 2): sin eso, los estudiantes los
-ven.
+persona si no alcanza la clase.
 
 **Talleres:**
 
 - Si la lección no tiene, está bien: es decisión del profesor. No los agregue ni insista. La distribución termina entonces en
   «Total: N min», sin separar exposición y trabajo, y el aviso de `revisar_leccion.py` es esperable.
-- Si ya los tiene, conserve sus preguntas y agregue a cada uno su tiempo y su solución: con los tiempos registrados, las pruebas
-  de la Plataforma exigen los dos. Escriba la solución si falta, y dígalo en el informe.
+- Si ya los tiene, conserve sus preguntas y agregue a cada uno su tiempo y su solución: las pruebas de la Plataforma
+  exigen los dos. Escriba la solución si falta, y dígalo en el informe.
 
 **Respuestas que hoy se ven** en los ejemplos: déjelas a la vista y pregunte si el profesor quiere ocultarlas.
 
@@ -111,6 +109,7 @@ Puede mencionar en el informe, en una línea, qué ganaría con la conversión c
 - [ ] En la completa: la motivación se resuelve, con su enunciado repetido.
 - [ ] La diapositiva de contenidos tiene los tiempos sugeridos, y suman la duración de la clase. Si hay talleres, cada uno tiene su
       tiempo y su solución.
-- [ ] `revisar_leccion.py --minutos N` sin errores (y los avisos, explicados), todo cabe, y vio la imagen de **cada** diapositiva.
+- [ ] `revisar_leccion.py --minutos N` sin errores (y los avisos, explicados), todo cabe, y vio la imagen de **cada** diapositiva
+      (`--ver-todas`).
 - [ ] En el repositorio pasan `test-f7-render.py` y `test-verano-audience.py`.
 - [ ] El informe dice qué errores corrigió, qué agregó o dividió, qué ejercicios pasó a talleres (si los hay), y si la clase queda justa de tiempo.

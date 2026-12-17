@@ -10,6 +10,8 @@ del Instituto de Matemáticas. Y un **paquete de ejemplo** para empezar un curso
 | [`curso-nuevo-plataforma/`](curso-nuevo-plataforma) | Quien va a escribir un **curso nuevo**. Trae la skill, una lección completa, una en blanco y un plan para completar. Se abre con doble clic, sin servidor: empiece por [`LEEME.txt`](curso-nuevo-plataforma/LEEME.txt). |
 | [`plataforma-lecciones/`](plataforma-lecciones) | Quien ya trabaja con las lecciones de la Plataforma y solo necesita la skill. |
 
+¿Tiene una copia de un **curso antiguo** y quiere actualizarlo? Vea [más abajo](#si-ya-tiene-un-curso-antiguo).
+
 **Para obtenerlas,** clone el repositorio, o descargue solo la que necesita desde la página de
 [Releases](../../releases/latest). Ahí están comprimidas, como `curso-nuevo-plataforma.zip` y `plataforma-lecciones.skill`;
 esos dos archivos no están en el repositorio.
@@ -34,11 +36,35 @@ Abra el asistente en la carpeta de la Plataforma, o en la del paquete sin servid
 - «En la clase 209, la diapositiva del término general se desborda con la solución abierta.»
 - «Agrega a la clase 205 un taller de dos preguntas sobre trinomios, con su solución.»
 - «Revisa la clase 108: matemática, tiempos y que todo quepa.»
+- «Pasa la clase 05 de este curso al formato nuevo.»
+- «Diseña una portada para la Unidad II.»
 - «Quiero armar un curso nuevo de estadística. ¿Por dónde empezamos?»
+
+## Si ya tiene un curso antiguo
+
+Es decir, la carpeta de un curso de la Plataforma (por ejemplo `Alg`, con `UnidadI`, `UnidadII`…) guardada en su computador. Esas
+lecciones no se ven con doble clic, pero se pueden preparar para editarlas y pasarlas al formato nuevo:
+
+1. **Pida la versión actual** del curso al responsable de la Plataforma: su copia puede estar atrasada.
+2. Descargue `curso-nuevo-plataforma` y abra esa carpeta en el asistente. Dígale: «Tengo una copia de un curso antiguo en
+   `C:\Users\SuNombre\Documents\Alg`. Prepárala para pasarla al formato nuevo.» O hágalo usted, en una terminal abierta en esa carpeta
+   (en Windows, `python` en vez de `python3`):
+
+   ```bash
+   python3 .claude/skills/plataforma-lecciones/scripts/preparar_curso.py preparar RUTA/Alg RUTA/alg-nuevo --curso "Álgebra" --programa "Ingeniería"
+   ```
+
+   Su carpeta original no cambia. En la nueva, las lecciones se abren con doble clic.
+3. **Abra la carpeta nueva** en el asistente y empiece por una sola lección: «Pasa la clase 101 al formato nuevo.» Le preguntará
+   cuántos minutos dura y cuánto quiere reorganizar. Revísela antes de seguir con las demás.
+4. Al terminar, pida: «Prepara la entrega.» Queda una carpeta con solo lo que cambió, para enviar al responsable.
+
+No hace falta convertir el curso entero: las lecciones antiguas y las nuevas funcionan juntas. El detalle, también para quien recibe
+la entrega, está en [curso-antiguo.md](plataforma-lecciones/references/curso-antiguo.md).
 
 ## Qué se necesita
 
-- Python 3.8 o posterior, para las comprobaciones.
+- Python 3.8 o posterior, para las comprobaciones y para preparar un curso antiguo.
 - Chrome, Chromium o Edge, para medir si las diapositivas caben.
 
 ## Cuidado

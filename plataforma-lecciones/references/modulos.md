@@ -29,8 +29,8 @@ Acuerde primero con el profesor y con el responsable de la Plataforma:
 1. **Programa y lista de lecciones:** contenidos mínimos, número y título de cada una, y una de ejercitación por unidad.
 2. **Duración:** la habitual de las clases del curso, hasta 120 minutos. Es solo un punto de partida: se pregunta otra vez en cada
    lección (SKILL.md, sección 2).
-3. **Formato:** el nuevo (`instmat`), con su propio `portada.svg` en cada unidad (dibujos-interactivos.md, sección 2). El nombre
-   del curso aparece solo en ella.
+3. **Formato:** el nuevo (`instmat`), con su propio `portada.svg` en cada unidad (dibujos-interactivos.md, sección 2). La
+   Plataforma agrega el nombre del curso.
 4. **Quién lo verá:** facultad, carreras y clave del módulo.
 
 Después:
@@ -50,17 +50,15 @@ Después:
    `programa.docx`). Conserve el formato del archivo y compruebe que sigue siendo JSON válido.
 3. Escriba **una** lección completa, con su portada, y hágala revisar antes de
    seguir con las demás. Corregir el estilo de una cuesta poco; el de diez, mucho.
-4. **Registre los tiempos y las diapositivas de respuestas** de cada lección en `app/config/lesson-audience.json`
-   (repositorio.md, sección 2); si no, los estudiantes los ven. `tools/test-verano-audience.py` comprueba las lecciones
-   registradas de cualquier curso y falla si falta una. Necesita que el curso ya esté en `carreras.json`. Las soluciones
-   (`<details class="solution">`) se ocultan solas.
+4. Los tiempos, las respuestas y las soluciones se ocultan a los estudiantes solos, por sus etiquetas (formato.md). Con el curso
+   en `carreras.json`, `tools/test-verano-audience.py` lo comprueba.
 5. El acceso de cada usuario depende de su carrera y sus módulos: lo configura un administrador.
 
 ## 3. Lección nueva en un curso existente
 
 1. Pida número, título, **duración** y lugar en el programa. Lea la anterior y la siguiente para no repetir ni adelantar contenidos.
 2. Siga el formato del curso.
-3. Actualice `lecciones.json` y `plan.md` si existen. En VeranoI, también `lesson-audience.json` y la cantidad de lecciones
+3. Actualice `lecciones.json` y `plan.md` si existen. En VeranoI, también la cantidad de lecciones
    (`VERANO_LESSONS`) en `tools/test-verano-audience.py`.
 
 ## 4. Renumerar, unir o eliminar lecciones
@@ -73,7 +71,6 @@ paquete fuera con otra persona, no lo haga: sus cambios no se podrían integrar.
       `solucion-…`, `practica-…`.
 - [ ] Menciones a otras lecciones en el texto.
 - [ ] `lecciones.json` (conserve su formato) y `plan.md`.
-- [ ] `lesson-audience.json`: claves e `id`.
 - [ ] Pruebas que nombran una lección o cuentan cuántas hay: busque el número en `tools/`.
 - [ ] Dibujos o interactivos que ya nadie usa: compruébelo con una búsqueda en todo el curso.
 - [ ] La lección de ejercitación de la unidad, si cambió el contenido.
@@ -98,9 +95,10 @@ ni una pauta que no deban ver.
 
 ## 6. Cursos existentes
 
-- Para ver cómo se escriben lecciones en otros cursos: `Ingenieria/IntroMate`, `Alg`, `CalcI`, `FEN/MatI`, `MatII`,
+- **Modelo del formato nuevo:** `InstMat/VeranoI`, sobre todo `clase101` a `clase103`.
+- Para ver cómo se escriben lecciones en otros cursos, en el formato anterior: `Ingenieria/IntroMate`, `Alg`, `CalcI`, `FEN/MatI`, `MatII`,
   `MatIII`. No use `EDO` ni las lecciones antiguas de `EDO-16` de modelo.
-- `EDO-16`: la `clase01` está en el formato nuevo y las demás, en el anterior. Convierta otras solo si se lo piden
+- `EDO-16`: `clase01` y `clase02` están en el formato nuevo y las demás, en el anterior. Convierta otras solo si se lo piden
   ([convertir.md](convertir.md)).
 - `FEN/Matematicas` no se actualiza.
 - Varias lecciones antiguas guardan versiones anteriores dentro de comentarios HTML: edite la que se muestra.
@@ -109,14 +107,15 @@ ni una pauta que no deban ver.
 
 ## 7. Paquete de un curso nuevo
 
-Trae `plan.md`, una lección de ejemplo (`clase101`), una en blanco (`clase102`) y `assets/`.
+Trae `plan.md`, una lección de ejemplo (`clase101`), una en blanco (`clase102`), el `portada.svg` de la unidad y `assets/`.
 
 **Quien escribe el curso:**
 
 1. Complete `plan.md` antes de escribir lecciones: programa, lista, duración de cada una, notación y portada.
 2. Haga primero la portada y una lección completa, y pida que las revisen.
 3. Para otra lección, copie la lección en blanco, cámbiele el número y todos los `id`, y anótela en
-   `plan.md`. Otra unidad es una carpeta `UnidadII/` junto a `UnidadI/`.
+   `plan.md`. Otra unidad es una carpeta `UnidadII/` junto a `UnidadI/`, con su propio `portada.svg` (puede partir de una
+   copia).
 4. La insignia de la portada muestra un nombre provisorio; el verdadero lo pone la Plataforma.
 
 **Quien lo lleva al repositorio** (no hay un programa para esto; `offline_package.py importar` es solo para VeranoI):
@@ -124,4 +123,4 @@ Trae `plan.md`, una lección de ejemplo (`clase101`), una en blanco (`clase102`)
 1. Lea las lecciones, y con cuidado sus scripts: corren con la sesión de quien abra la lección.
 2. Copie `plan.md` y las carpetas `UnidadX/` a `data/Facultad/Modulo/`. No copie `assets/` ni `.claude/`.
 3. Quite de cada lección las tres primeras líneas.
-4. Siga la sección 2: `carreras.json`, registro de tiempos, pruebas.
+4. Siga la sección 2: `carreras.json` y pruebas.

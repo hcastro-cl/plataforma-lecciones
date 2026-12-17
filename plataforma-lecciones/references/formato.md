@@ -24,8 +24,8 @@ En el formato nuevo, toda diapositiva lleva la clase `instmat` (en lecciones o p
 </section>
 ```
 
-En la portada, la insignia con el nombre del curso y el logo los pone el servidor: en el archivo van el `<h1>`, el párrafo
-`lesson-style`, nada más. El fondo es `portada.svg`, en la carpeta de la unidad (dibujos-interactivos.md, sección 2).
+En la portada, la insignia con el nombre del curso y el logo los pone el servidor: en el archivo van solo el `<h1>` y el
+párrafo `lesson-style`. El fondo es `portada.svg`, en la carpeta de la unidad (dibujos-interactivos.md, sección 2).
 
 En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copie el patrón de las lecciones vecinas.
 
@@ -44,7 +44,8 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
 `definition`, `theorem`, `proposition`, `lemma`, `corollary`, `facts` (propiedades), `remark`, `example`, `exercises`,
 `challenge`, `taller`, `proof`.
 
-- La etiqueta («Definición.», «Ejemplo.») y el número aparecen solos. **No los escriba.**
+- La etiqueta («Definición.», «Ejemplo.») y el número aparecen solos. **No los escriba.** Por eso cada bloque va solo con lo que
+  dice su etiqueta: los pasos de un método, por ejemplo, van en una lista sin recuadro, no en `facts` («Propiedades.»).
 - `proof` va solo después de un teorema, proposición, lema o propiedad, **justo debajo**. El razonamiento de un ejemplo o
   ejercicio va en su solución.
 - `class="fragment"` hace aparecer un elemento con un clic. Los estudiantes pueden avanzar esos pasos y salen impresos: no
@@ -62,7 +63,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
 </div>
 ```
 
-- El servidor se la quita a los estudiantes automáticamente; no se registra en ninguna parte.
+- El servidor se la quita a los estudiantes automáticamente.
 - Un solo bloque, **dentro** de su `example`, `exercises`, `challenge` o `taller`. El botón dice solo `Solución`.
 - Sin `open`, sin otro `details` dentro y sin `fragment` dentro.
 - **No repita palabra por palabra una línea visible** en la solución: las pruebas lo toman como una filtración. En vez de
@@ -72,7 +73,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
 - Si la fracción de la primera línea queda pegada al botón, use `\frac` en esa línea o parta con una palabra.
 
 **Desafío o ejemplo cuya solución no cabe:** va en la diapositiva siguiente, con clase `solo-docente` y un `id` terminado en
-`-solucion`. Repite el enunciado y lleva la solución en su bloque. Ese `id` **sí** se registra (repositorio.md).
+`-solucion`. Repite el enunciado y lleva la solución en su bloque.
 
 ```html
 <section id="desafio-ahorro-solucion" class="instmat slide level3 frame solo-docente">
@@ -101,6 +102,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
 </details>
 ```
 
+- La clase `docente-plegable` y el `id` hacen que los estudiantes no lo reciban: no omita ninguno. No hay que registrarlo.
 - El texto del botón no lleva números ni «(docente)». Sin `open`.
 - **Ningún texto visible dice «N min» o «N minutos»**, tampoco un problema: las pruebas lo toman por un tiempo filtrado.
   Cambie la unidad o la redacción («un tercio de hora», «1200 segundos»).

@@ -10,7 +10,6 @@ solo con las comunes a todos los cursos. No mide si las diapositivas caben (medi
 matemática. --minutos N es la duración planeada de la clase (máximo recomendado: 120); sin ella, solo comprueba que los
 tiempos sumen el total que dice la propia lección. Devuelve 1 si hay algún ERROR.
 """
-import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -193,7 +192,6 @@ def revisar(ruta, minutos=None):
         if n.id.startswith("ggb-element-") and not any("ggb-print-img" in h.clases for h in (n.padre.todos() if n.padre else [])):
             aviso(n.linea, f"«{n.id}» no tiene imagen para imprimir (class=\"ggb-print-img\")")
     privados = [n for n in nodos if CONOCIDO.match(n.id) or (DE_SOLUCION.match(n.id) and (nuevo or "solo-docente" in n.clases))]
-    revisar_audiencia(ruta, [n.id for n in privados], error)
     if not nuevo:
         return "otro", errores, avisos
 
@@ -218,6 +216,16 @@ def revisar(ruta, minutos=None):
                 error(n.linea, f"dirección no admitida en «{nombre}»")
         if n.id.startswith("solucion-") and not any(es_docente(a) for a in [n, *n.ancestros()]):
             error(n.linea, f"«{n.id}» está a la vista, pero los id «solucion-…» son de contenido oculto: use otro nombre")
+        mal_escritas = {c for c in n.clases - {"docente-plegable", "docente-esquina", "solo-docente"} if "docente" in c.lower()}
+        if mal_escritas:
+            error(n.linea, f"clase del docente mal escrita: «{', '.join(mal_escritas)}»")
+        if CONOCIDO.match(n.id) and not n.clases & {"docente-plegable", "solo-docente"}:
+            clase = "solo-docente" if n.tag == "section" else "docente-plegable"
+            error(n.linea, f"a «{n.id}» le falta la clase {clase}")
+        if "docente-plegable" in n.clases and not CONOCIDO.match(n.id):
+            error(n.linea, "un bloque de tiempo necesita su id: distribucion-tiempo o tiempo-taller-NNN-k")
+        if n.tag == "section" and DE_SOLUCION.match(n.id) and "solo-docente" not in n.clases:
+            error(n.linea, f"a la diapositiva «{n.id}» le falta la clase solo-docente")
         if RESERVADO.match(n.id) and not CONOCIDO.match(n.id):
             error(n.linea, f"el id «{n.id}» usa un comienzo reservado")
         if n.tag == "div" and "proof" in n.clases and n.padre:
@@ -320,28 +328,6 @@ def revisar_svg(archivo, linea, error):
                         ("DOCTYPE", r"<!(doctype|entity)"), ("enlaces externos", r"(href|src)\s*=\s*[\"']\s*(?!#)[a-z]*:?//")):
         if re.search(patron, texto):
             error(linea, f"el dibujo {archivo.name} no puede llevar {que}")
-
-
-def revisar_audiencia(ruta, privados, error):
-    """En el repositorio, los tiempos y las diapositivas de respuestas deben estar en lesson-audience.json."""
-    partes = ruta.resolve().parts
-    if "data" not in partes:
-        return
-    corte = len(partes) - 1 - partes[::-1].index("data")
-    archivo = Path(*partes[:corte]) / "app/config/lesson-audience.json"
-    if not archivo.is_file():
-        return
-    clave = "/".join(partes[corte + 1:-1] + (ruta.stem,))
-    entradas = {e[0]: [f[0] for f in e[1]] for e in json.loads(archivo.read_text(encoding="utf-8"))}
-    registrados = entradas.get(clave, [])
-    for ident in privados:
-        if ident not in registrados:
-            error(0, f"«{ident}» no está en app/config/lesson-audience.json: LO VERÍAN LOS ESTUDIANTES")
-    for ident in registrados:
-        if ident not in privados:
-            error(0, f"lesson-audience.json nombra «{ident}», que no está en la lección: no se mostraría a nadie")
-    if registrados and registrados[0] != "distribucion-tiempo":
-        error(0, "distribucion-tiempo va primero en lesson-audience.json")
 
 
 def main():

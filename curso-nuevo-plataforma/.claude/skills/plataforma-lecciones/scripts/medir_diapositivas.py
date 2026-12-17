@@ -2,13 +2,14 @@
 """Mide si las diapositivas de una lección caben (1280 x 960) con todas las soluciones y pasos abiertos.
 
 Uso:
-  python3 medir_diapositivas.py LECCION.html [--ver ID_DIAPOSITIVA SALIDA.png]
+  python3 medir_diapositivas.py LECCION.html [--ver ID_DIAPOSITIVA SALIDA.png | --ver-todas CARPETA]
 
 Necesita Python 3.8+ y Google Chrome, Chromium o Edge (o la ruta en la variable CHROME). Sirve dentro del repositorio de
 la Plataforma y en el paquete sin servidor. Usa un servidor propio, solo en este computador, que se cierra al terminar;
 no necesita PHP ni la base de datos. Muestra la vista del profesor. Solo usa internet al ver (--ver) una lección con GeoGebra.
 
---ver guarda una imagen de una diapositiva con todo abierto, para mirar figuras, cortes de línea y superposiciones.
+--ver guarda una imagen de una diapositiva con todo abierto, para mirar figuras, cortes de línea y superposiciones;
+--ver-todas, una de cada diapositiva, numeradas, con un solo navegador: úsela en vez de repetir --ver.
 Devuelve 1 si alguna diapositiva no cabe. No reemplaza recorrer la lección en el navegador.
 """
 import argparse
@@ -67,7 +68,7 @@ const pausa = ms => new Promise(r => setTimeout(r, ms));
       hash: false, controls: false, progress: false, transition: 'none', viewDistance: 100});
     const salida = [];
     const todas = Reveal.getSlides();
-    for (const s of VER ? todas.filter(x => x.id === VER) : todas) {
+    for (const s of VER && VER !== '*' ? todas.filter(x => x.id === VER) : todas) {
       const donde = Reveal.getIndices(s);
       Reveal.slide(donde.h, donde.v || 0);
       s.querySelectorAll('details').forEach(d => { d.open = true; });
@@ -75,7 +76,8 @@ const pausa = ms => new Promise(r => setTimeout(r, ms));
       await Promise.all([...s.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 2000); })));
       const applet = VER && s.querySelector('[id^="ggb-element-"]');   // con internet, espera a que GeoGebra dibuje
       for (let i = 0; applet && typeof GGBApplet !== 'undefined' && i < 400 && !window.ggbApplet?.evalCommand; i++) await pausa(100);
-      await pausa(applet ? 4000 : VER ? 800 : 80);
+      await pausa(applet ? 4000 : VER ? 300 : 80);
+      if (VER) await fetch('/__captura', {method: 'POST', body: JSON.stringify({id: s.id})});   // responde cuando la imagen está guardada
       salida.push({id: s.id || '(sin id)', alto: Math.round(s.offsetTop + Math.max(s.scrollHeight, s.offsetHeight)), sobra: s.scrollWidth - s.clientWidth,
         rotas: [...s.querySelectorAll('img')].filter(i => !i.naturalWidth && !i.closest('[id^="ggb-element-"]')).map(i => i.getAttribute('src')),
         formulas: s.querySelectorAll('mjx-merror, [data-mjx-error]').length});
@@ -146,7 +148,9 @@ def ubicar(leccion):
 def main():
     opciones = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     opciones.add_argument("leccion", type=Path)
-    opciones.add_argument("--ver", nargs=2, metavar=("ID", "SALIDA.png"))
+    ver = opciones.add_mutually_exclusive_group()
+    ver.add_argument("--ver", nargs=2, metavar=("ID", "SALIDA.png"))
+    ver.add_argument("--ver-todas", type=Path, metavar="CARPETA")
     args = opciones.parse_args()
     leccion = args.leccion.resolve()
     if not leccion.is_file():
@@ -155,9 +159,11 @@ def main():
     texto = CABECERA.sub("", leccion.read_text(encoding="utf-8"))
     pagina = (PAGINA.replace("__BASE__", base).replace("__WEB__", web)
               .replace("__PORTADA__", json.dumps((leccion.parent / "portada.svg").is_file()))
-              .replace("__GEOGEBRA__", GEOGEBRA if args.ver and "GGBApplet" in texto else "")
-              .replace("__VER__", json.dumps(args.ver[0] if args.ver else None)).replace("__LECCION__", texto))
-    resultado, listo = {}, threading.Event()
+              .replace("__GEOGEBRA__", GEOGEBRA if (args.ver or args.ver_todas) and "GGBApplet" in texto else "")
+              .replace("__VER__", json.dumps("*" if args.ver_todas else args.ver[0] if args.ver else None)).replace("__LECCION__", texto))
+    resultado, listo, imagenes = {}, threading.Event(), []
+    if args.ver_todas:
+        args.ver_todas.mkdir(parents=True, exist_ok=True)
 
     class Servidor(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -183,7 +189,14 @@ def main():
             self.responder(b"", "text/plain", 404)
 
         def do_POST(self):
-            resultado.update(json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0)))))
+            datos = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            if self.path == "/__captura":
+                nombre = re.sub(r"[^\w-]", "_", datos["id"] or "sin-id")
+                imagen = args.ver_todas / f"{len(imagenes) + 1:02}-{nombre}.png" if args.ver_todas else Path(args.ver[1])
+                imagen.write_bytes(capturar(Path(perfil)))
+                imagenes.append(imagen)
+                return self.responder(b"", "text/plain")
+            resultado.update(datos)
             self.responder(b"", "text/plain")
             listo.set()
 
@@ -199,9 +212,7 @@ def main():
         proceso = subprocess.Popen(orden + [f"http://127.0.0.1:{servidor.server_port}/__leccion"],
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
-            a_tiempo = listo.wait(120)
-            if args.ver and a_tiempo and "error" not in resultado:
-                Path(args.ver[1]).write_bytes(capturar(Path(perfil)))
+            a_tiempo = listo.wait(300 if args.ver_todas else 120)
         finally:
             if proceso.poll() is None:
                 proceso.terminate()
@@ -211,7 +222,7 @@ def main():
                     proceso.kill()
             servidor.shutdown()
     if not a_tiempo or "error" in resultado:
-        sys.exit("No se pudo medir: " + resultado.get("error", "el navegador no respondió en 120 segundos"))
+        sys.exit("No se pudo medir: " + resultado.get("error", "el navegador no respondió a tiempo"))
 
     malas = 0
     for d in resultado["diapositivas"]:
@@ -230,8 +241,8 @@ def main():
         print(f"{d['alto']:5}  {d['id']}" + (f"   <- {'; '.join(notas)}" if notas else ""))
     for falla in resultado.get("fallas", []):
         print(f"AVISO: error en un script de la lección: {falla}")
-    if args.ver:
-        print(f"Imagen guardada en {args.ver[1]}")
+    if imagenes:
+        print(f"{len(imagenes)} imagen(es) en {args.ver_todas or args.ver[1]}")
     print(f"{malas} diapositiva(s) con problemas." if malas else "Todas las diapositivas medidas caben.")
     sys.exit(1 if malas else 0)
 

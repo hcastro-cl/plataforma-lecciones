@@ -7,19 +7,16 @@
 - Documentos que mandan sobre esta skill si la contradicen: `docs/manual-lecciones-dinamicas.md` (secciones 16 y 17) y
   `docs/guia_trabajo_veranoI.md` (sección 3).
 
-## 2. Contenido solo del profesor: `app/config/lesson-audience.json`
+## 2. Contenido solo del profesor
 
-Una línea por lección, con `distribucion-tiempo` primero:
+El servidor se lo quita a los estudiantes por sus etiquetas, en cualquier curso: `<details class="solution">`, la clase
+`docente-plegable` (tiempos), la clase `solo-docente` (diapositivas de respuestas) y sus `id` reservados. No hay nada que registrar.
 
-```json
-["InstMat/VeranoI/UnidadII/clase209",[["distribucion-tiempo","profesor"],["tiempo-taller-209-1","profesor"],["desafio-demostracion-suma-solucion","profesor"]],[]]
-```
+`app/config/lesson-audience.json` queda para casos especiales, como algo que vean solo los estudiantes o una imagen restringida
+(manual, sección 16). Normalmente está vacío: no agregue ahí tiempos ni respuestas.
 
-| Se registra | No se registra |
-|---|---|
-| `distribucion-tiempo`, `tiempo-taller-NNN-k`, `respuestas-taller-NNN-k`, diapositivas `solo-docente` terminadas en `-solucion` | Las soluciones `<details class="solution">`: el servidor las quita solo |
-
-Actualícelo **en el mismo cambio** en que agrega, quita o renombra uno de esos `id`. `revisar_leccion.py` compara ambos.
+**Compruebe que la copia esté al día:** si `app/lib/lesson-audience.php` no contiene `lesson_audience_is_private`, es anterior al
+17 dic 2026 y **no oculta los tiempos** por sus etiquetas. Pida actualizarla antes de publicar una lección.
 
 ## 3. Pruebas
 
@@ -28,7 +25,7 @@ Desde la raíz del repositorio, solo las que cubren el cambio:
 | Prueba | Cuándo | Necesita |
 |---|---|---|
 | `python3 tools/test-f7-render.py` | Cualquier lección | PHP |
-| `python3 tools/test-verano-audience.py` | Lecciones de VeranoI o de un curso con tiempos; `lesson-audience.json` | PHP y PostgreSQL local |
+| `python3 tools/test-verano-audience.py` | Cualquier lección del estilo `instmat` | PHP y PostgreSQL local |
 | `python3 tools/test-h2-docs.py` | Cambios en `docs/` o los README | — |
 
 Si una no se puede correr en ese computador, dígalo para que la corra otra persona. No corra todas las de `tools/` sin

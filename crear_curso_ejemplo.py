@@ -74,10 +74,18 @@ def armar(o, destino):
                     "            if (!node.textContent.includes('GGBApplet')) problems.push('Hay un <script> sin la palabra GGBApplet: la Plataforma lo eliminará.');\n"
                     "        });")
     texto = cambiar(texto, "        const problems = findProblems(slides);\n",
-                    "        const problems = findProblems(slides);\n"
+                    "        const current = Boolean(slides.querySelector('#title-slide.instmat'));   // las antiguas se muestran sin revisar\n"
+                    "        const problems = current ? findProblems(slides) : [];\n"
                     "        if ([...slides.querySelectorAll('script')].some((node) => node.textContent.includes('GGBApplet'))) {\n"
                     f"            document.body.appendChild(element('script', {{ src: '{GEOGEBRA}' }}));   // necesita internet\n"
                     "        }\n")
+    # Lecciones antiguas (preparar_curso.py): algunas son páginas completas, con su propio contenedor «reveal».
+    texto = cambiar(texto, "        slides.parentNode.insertBefore(reveal, slides);\n        reveal.appendChild(slides);\n",
+                    "        const wrapper = slides.closest('.reveal');\n"
+                    "        document.body.insertBefore(reveal, document.body.firstChild);\n"
+                    "        reveal.appendChild(slides);\n"
+                    "        if (wrapper) wrapper.remove();\n")
+    texto = cambiar(texto, "        if (!cover) return;\n", "        if (!cover || !cover.classList.contains('instmat')) return;\n")
     cargador.write_text(texto, encoding="utf-8")
 
     cabecera = "\n".join(offline_package.HEADER) + "\n"

@@ -17,7 +17,7 @@ QUÉ HAY
   assets/             lo necesario para ver las lecciones: no lo cambie
   .claude/, CLAUDE.md, AGENTS.md     instrucciones para el asistente de IA (.claude puede no verse: está oculta)
 
-Para otra unidad, cree UnidadII/ junto a UnidadI/ y numere sus lecciones desde clase201.
+Para otra unidad, cree UnidadII/ junto a UnidadI/, copie en ella un portada.svg y numere sus lecciones desde clase201.
 
 CON UN ASISTENTE DE IA
 Abra esta carpeta en el asistente (por ejemplo, Claude Code) y pida lo que necesita:
@@ -26,6 +26,12 @@ Abra esta carpeta en el asistente (por ejemplo, Claude Code) y pida lo que neces
   «Diseña una portada para este curso.»
   «Revisa la clase 102: matemática, tiempos y que todo quepa.»
 Si no encuentra las instrucciones, dígale: «Lee .claude/skills/plataforma-lecciones/SKILL.md y síguelo».
+
+SI YA TIENE UN CURSO ANTIGUO
+Si guarda la carpeta de un curso de la Plataforma (UnidadI, UnidadII...) y quiere pasarlo al formato nuevo, no la copie aquí.
+Abra esta carpeta en el asistente y dígale: «Tengo una copia de un curso antiguo en (ruta). Prepárala para pasarla al
+formato nuevo.» Creará otra carpeta, que se abre con doble clic, sin cambiar la suya. Los pasos están en
+.claude/skills/plataforma-lecciones/references/curso-antiguo.md
 
 COMPROBAR UNA LECCIÓN
 - Si aparece el cuadro «Revise esta lección», corrija lo que dice.

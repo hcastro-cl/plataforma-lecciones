@@ -32,7 +32,7 @@
     // Portada del estilo instmat, como en app/lib/lesson-render.php: insignia, el <h1> de la lección y el logo.
     function buildCover(slides) {
         const cover = slides.querySelector('#title-slide');
-        if (!cover) return;
+        if (!cover || !cover.classList.contains('instmat')) return;
         cover.querySelectorAll('p.subtitle, p.lesson-style').forEach((node) => node.remove());
         const badge = element('p', { class: 'cover-badge' });
         badge.textContent = COVER_BADGE;
@@ -181,7 +181,8 @@
             return;
         }
         document.documentElement.lang = 'es';
-        const problems = findProblems(slides);
+        const current = Boolean(slides.querySelector('#title-slide.instmat'));   // las antiguas se muestran sin revisar
+        const problems = current ? findProblems(slides) : [];
         if ([...slides.querySelectorAll('script')].some((node) => node.textContent.includes('GGBApplet'))) {
             document.body.appendChild(element('script', { src: 'https://www.geogebra.org/apps/deployggb.js' }));   // necesita internet
         }
@@ -191,8 +192,10 @@
 
         const reveal = element('main', { class: 'reveal', id: 'reveal-container' });
         slides.id = 'lesson-slides';
-        slides.parentNode.insertBefore(reveal, slides);
+        const wrapper = slides.closest('.reveal');
+        document.body.insertBefore(reveal, document.body.firstChild);
         reveal.appendChild(slides);
+        if (wrapper) wrapper.remove();
 
         const loading = element('div', { class: 'loading-message', id: 'loading-message', style: 'display: none;' });
         loading.textContent = 'Preparando contenidos matemáticos y elementos interactivos';

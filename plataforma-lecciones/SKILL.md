@@ -1,6 +1,6 @@
 ---
 name: plataforma-lecciones
-description: Crear, editar y revisar lecciones y módulos de la Plataforma del Instituto de Matemáticas (archivos claseNNN.html con diapositivas Reveal.js en data/Facultad/Modulo/UnidadX, o un paquete sin servidor con carpetas assets/ y UnidadX/). Úsela siempre que alguien pida cambiar, escribir, acortar, unir, dividir, renumerar, revisar o pasar al formato nuevo una clase, lección, diapositiva, taller, desafío, ejercicio, solución, tiempo de clase, dibujo SVG o interactivo de un curso (VeranoI, IntroMate, Álgebra, CalcI, MatI, MatII, MatIII, etc.), diga que una diapositiva se desborda o no cabe, o quiera agregar un curso nuevo, aunque no nombre la Plataforma. No es para la aplicación PHP, los usuarios ni el despliegue.
+description: Crear, editar y revisar lecciones y módulos de la Plataforma del Instituto de Matemáticas (archivos claseNNN.html con diapositivas Reveal.js en data/Facultad/Modulo/UnidadX, o un paquete sin servidor con carpetas assets/ y UnidadX/, o la copia suelta de un curso antiguo). Úsela siempre que alguien pida cambiar, escribir, acortar, unir, dividir, renumerar, revisar o pasar al formato nuevo una clase, lección, diapositiva, taller, desafío, ejercicio, solución, tiempo de clase, dibujo SVG, portada o interactivo de un curso (VeranoI, IntroMate, Álgebra, CalcI, MatI, MatII, MatIII, etc.), diga que una diapositiva se desborda o no cabe, o quiera agregar un curso nuevo, aunque no nombre la Plataforma. No es para la aplicación PHP, los usuarios ni el despliegue.
 license: CC BY-NC-SA 4.0 (textos) y MIT (código y plantillas). Ver LICENCIA.md
 ---
 
@@ -16,11 +16,13 @@ Escriba el contenido en **español**. Converse con la persona en el idioma que e
 
 | Señal | Caso | Qué cambia |
 |---|---|---|
-| Hay `app/`, `web/` y `data/` | **Repositorio** | Hay Git, pruebas y `lesson-audience.json`. Lea [references/repositorio.md](references/repositorio.md). |
+| Hay `app/`, `web/` y `data/` | **Repositorio** | Hay Git y pruebas. Lea [references/repositorio.md](references/repositorio.md). |
 | Hay `assets/`, `UnidadI/` y `plan.md` | **Paquete de un curso nuevo** | Lea `plan.md`: ahí están el programa, la duración y las decisiones. Puede crear lecciones y unidades. |
 | Hay `paquete.json`, `assets/` y `UnidadII/` | **Paquete de VeranoI** | Lea su `GUIA_LECCIONES.md`. Edite solo dentro de `UnidadII/`, sin lecciones nuevas ni scripts en ellas. |
+| Hay `assets/`, `origen.json` y `plan.md` | **Curso antiguo ya preparado** | Lea `plan.md` y [references/curso-antiguo.md](references/curso-antiguo.md), desde la sección 3. |
+| Hay `UnidadI/`… con lecciones, sin `assets/` ni `app/` | **Copia suelta de un curso antiguo** | No edite ahí: las lecciones no se pueden ver. Prepare primero una copia de trabajo: [references/curso-antiguo.md](references/curso-antiguo.md). |
 
-En los dos paquetes, cada lección empieza con tres líneas (`<!DOCTYPE html>`, `<meta …>` y `<script src="../assets/offline.js">`)
+En los paquetes y en el curso preparado, cada lección empieza con tres líneas (`<!DOCTYPE html>`, `<meta …>` y `<script src="../assets/offline.js">`)
 que permiten verla sin servidor: consérvelas, póngalas en cada lección nueva y no cambie nada en `assets/`.
 
 Después mire el **formato** de la lección:
@@ -42,8 +44,9 @@ Lea lo que corresponda a la tarea **antes** de editar:
 | Escribir o rehacer contenido; talleres, desafíos, tiempos | [references/redaccion.md](references/redaccion.md) |
 | Dibujos, portada de la unidad (`portada.svg`), scripts, GeoGebra, interactivos | [references/dibujos-interactivos.md](references/dibujos-interactivos.md) |
 | Pasar una lección antigua al formato nuevo | [references/convertir.md](references/convertir.md), y también formato, redacción y dibujos |
+| Alguien tiene la carpeta de un curso antiguo, sin la Plataforma, y quiere editarlo o actualizarlo | [references/curso-antiguo.md](references/curso-antiguo.md), y después convertir |
 | Curso nuevo; agregar, quitar, unir o renumerar lecciones; guías y evaluaciones | [references/modulos.md](references/modulos.md) |
-| Pruebas, Git, registro de tiempos, paquete para otra persona | [references/repositorio.md](references/repositorio.md) |
+| Pruebas, Git, paquete para otra persona | [references/repositorio.md](references/repositorio.md) |
 
 **Duración de la clase: pregúntela siempre**, antes de escribir, rehacer o convertir una lección: «¿Cuántos minutos durará esta
 clase?». No la suponga ni la copie de otra: en un mismo curso, una puede durar 60 y otra, 120. De ella dependen cuántos temas y
@@ -63,7 +66,7 @@ diapositiva nueva, copie una parecida de la misma unidad y cambie **todos** sus 
 ## 3. Cómo trabajar
 
 1. **Mida el alcance.** Un cambio puntual y claro se hace directamente. Antes de rehacer una lección, cambiar varias, o
-   tocar algo compartido (estilos, listas de lecciones), explique qué hará y espere la aprobación. Si le preguntan si
+   tocar algo compartido (estilos, `portada.svg`, listas de lecciones), explique qué hará y espere la aprobación. Si le preguntan si
    algo es posible, responda sin cambiar archivos.
 2. **Pregunte** antes de quitar contenidos del programa, agregar, eliminar o renumerar lecciones, o cambiar el título
    `<h1>`: son decisiones del profesor y afectan a otros archivos.
@@ -77,18 +80,21 @@ diapositiva nueva, copie una parecida de la misma unidad y cambie **todos** sus 
 
 ## 4. Comprobar
 
-Los programas están en `scripts/` de esta skill. No modifican archivos.
+Los programas están en `scripts/` de esta skill. Estos dos no modifican archivos.
 
 ```bash
 python3 scripts/revisar_leccion.py --minutos N RUTA/claseNNN.html   # reglas; N es la duración que dijo la persona
 python3 scripts/medir_diapositivas.py RUTA/claseNNN.html     # ¿caben las diapositivas con todo abierto?
-python3 scripts/medir_diapositivas.py RUTA/claseNNN.html --ver ID_DIAPOSITIVA salida.png   # verla
+python3 scripts/medir_diapositivas.py RUTA/claseNNN.html --ver ID_DIAPOSITIVA salida.png   # ver una
+python3 scripts/medir_diapositivas.py RUTA/claseNNN.html --ver-todas CARPETA               # verlas todas
 ```
 
 - Revise siempre las reglas. Un `ERROR` se corrige; un `AVISO` se mira, porque puede ser intencional. Si el error ya
   estaba en una parte que no le pidieron, infórmelo en vez de arreglarlo.
 - Mida cada lección cuyo texto, fórmulas o figuras cambiaron. El máximo es 960; **apunte a 945 o menos**, porque una que
   llega justa a 960 ya se ve desbordada.
+- Para ver varias use `--ver-todas`, que abre un solo navegador: repetir `--ver` tarda minutos y carga el computador. Guarde las
+  imágenes fuera de la carpeta del curso.
 - Vea la imagen de cada diapositiva nueva o con figuras cambiadas: medir no detecta textos encimados, una fórmula partida
   entre dos líneas ni un dibujo que delata la respuesta.
 - `medir_diapositivas.py` necesita Chrome, Chromium o Edge. Sin ellos, en un paquete abra la lección con `?revisar` al
@@ -100,9 +106,8 @@ python3 scripts/medir_diapositivas.py RUTA/claseNNN.html --ver ID_DIAPOSITIVA sa
 
 - **Una solución a la vista.** Solo `<details class="solution">` se oculta a los estudiantes. `<div class="solution">`,
   `fragment`, un comentario HTML o un estilo **no ocultan nada**.
-- **Un tiempo o una diapositiva de respuestas sin registrar.** En el repositorio se registran por `id` en
-  `app/config/lesson-audience.json`. Si falta el registro, los estudiantes lo ven; si sobra, la lección no se muestra a
-  nadie.
+- **Un tiempo o una diapositiva de respuestas mal marcados.** Se ocultan solos, por su clase (`docente-plegable`,
+  `solo-docente`) y su `id` reservado. Escriba los dos, como en los ejemplos de formato.md: `revisar_leccion.py` avisa si falta uno.
 - **Una etiqueta sin cerrar.** La presentación se detiene ahí o el servidor no entrega la lección a los estudiantes.
 - **Un dibujo que responde la pregunta.** Pasa sobre todo en motivaciones y esquemas de resumen: use «?».
 - **Commit o push sin que lo pidan.** El repositorio es compartido y una rama se despliega.
