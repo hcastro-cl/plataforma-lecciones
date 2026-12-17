@@ -102,7 +102,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
 ```
 
 - **Cada taller es una sola línea,** con el tiempo de trabajo y revisión juntos. El total no separa exposición
-  y trabajo. **El desafío no lleva tiempo.** (Algunas lecciones anteriores los separan: no las cambie sin que se lo pidan.)
+  y trabajo. **El desafío no lleva tiempo,** y no hace falta decirlo: no agregue una nota. (Algunas lecciones anteriores los separan: no las cambie sin que se lo pidan.)
 - La clase `docente-plegable` y el `id` hacen que los estudiantes no lo reciban: no omita ninguno. No hay que registrarlo.
 - El texto del botón no lleva números ni «(docente)». Sin `open`.
 - **Ningún texto visible dice «N min» o «N minutos»**, tampoco un problema: las pruebas lo toman por un tiempo filtrado.

@@ -77,6 +77,7 @@ Para otra duración: exposición, entre 62 % y 75 %.
 ## 8. Matemática
 
 - Recalcule **todo** resultado, también los que no escribió, si su cambio los toca.
+- **Los naturales comienzan en 1** en todos los cursos: \(\mathbb N=\{1,2,3,\ldots\}\). Si hace falta el 0, escriba \(\mathbb N_0\).
 - Escriba las restricciones (denominadores, raíces, \(n\ge1\), \(r\ne1\)) y trate los casos borde.
 - «Los primeros términos son 2, 4, 8» no determina una sucesión: diga qué regla se supone.
 - Una solución muestra el camino, no solo el resultado.
