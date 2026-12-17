@@ -38,6 +38,7 @@ Abra el asistente en la carpeta de la Plataforma, o en la del paquete sin servid
 - «Revisa la clase 108: matemática, tiempos y que todo quepa.»
 - «Pasa la clase 05 de este curso al formato nuevo.»
 - «Diseña una portada para la Unidad II.»
+- «Dibuja un cuadrado de lado a + b, con las áreas escritas como fórmulas.»
 - «Quiero armar un curso nuevo de estadística. ¿Por dónde empezamos?»
 
 ## Si ya tiene un curso antiguo
@@ -65,7 +66,7 @@ la entrega, está en [curso-antiguo.md](plataforma-lecciones/references/curso-an
 ## Qué se necesita
 
 - Python 3.8 o posterior, para las comprobaciones y para preparar un curso antiguo.
-- Chrome, Chromium o Edge, para medir si las diapositivas caben.
+- Chrome, Chromium o Edge, para medir si las diapositivas caben y para poner fórmulas en los dibujos.
 
 ## Cuidado
 

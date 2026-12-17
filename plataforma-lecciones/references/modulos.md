@@ -97,8 +97,9 @@ ni una pauta que no deban ver.
 
 ## 6. Cursos existentes
 
-- **Modelo del formato nuevo:** `InstMat/VeranoI`, sobre todo `clase101` a `clase103`.
-- Para ver cómo se escriben lecciones en otros cursos, en el formato anterior: `Ingenieria/IntroMate`, `Alg`, `CalcI`, `FEN/MatI`, `MatII`,
+- **Modelo del formato nuevo:** `InstMat/VeranoI` (80 minutos), sobre todo `clase101` a `clase103`, y la Unidad I de `FEN/MatI` (120
+  minutos, con los tiempos como se escriben ahora).
+- Para ver cómo se escriben lecciones en otros cursos, en el formato anterior: `Ingenieria/IntroMate`, `Alg`, `CalcI`, `FEN/MatII`,
   `MatIII`. No use `EDO` ni las lecciones antiguas de `EDO-16` de modelo.
 - `EDO-16`: `clase01` y `clase02` están en el formato nuevo y las demás, en el anterior. Convierta otras solo si se lo piden
   ([convertir.md](convertir.md)).

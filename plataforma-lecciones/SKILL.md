@@ -42,7 +42,7 @@ Lea lo que corresponda a la tarea **antes** de editar:
 |---|---|
 | Cualquier cambio en el HTML de una lección | [references/formato.md](references/formato.md): código de cada elemento, fórmulas, listas, tamaño |
 | Escribir o rehacer contenido; talleres, desafíos, tiempos | [references/redaccion.md](references/redaccion.md) |
-| Dibujos, portada de la unidad (`portada.svg`), scripts, GeoGebra, interactivos | [references/dibujos-interactivos.md](references/dibujos-interactivos.md) |
+| Dibujos, fórmulas dentro de un dibujo, portada de la unidad (`portada.svg`), scripts, GeoGebra, interactivos | [references/dibujos-interactivos.md](references/dibujos-interactivos.md) |
 | Pasar una lección antigua al formato nuevo | [references/convertir.md](references/convertir.md), y también formato, redacción y dibujos |
 | Alguien tiene la carpeta de un curso antiguo, sin la Plataforma, y quiere editarlo o actualizarlo | [references/curso-antiguo.md](references/curso-antiguo.md), y después convertir |
 | Curso nuevo; agregar, quitar, unir o renumerar lecciones; guías y evaluaciones | [references/modulos.md](references/modulos.md) |
@@ -110,6 +110,9 @@ python3 scripts/medir_diapositivas.py RUTA/claseNNN.html --ver-todas CARPETA    
   final de la dirección; en el repositorio, pida a la persona que la recorra con las soluciones abiertas. No diga que
   algo cabe o se ve bien si no lo midió o no lo vio.
 - En el repositorio corra además las pruebas que cubren el cambio ([references/repositorio.md](references/repositorio.md)).
+
+Un tercer programa, `scripts/formulas_svg.py DIBUJO.svg`, **sí** modifica: pone fórmulas de LaTeX dentro de un dibujo o una portada
+([references/dibujos-interactivos.md](references/dibujos-interactivos.md), sección 1). Córralo cada vez que cambie un `data-tex`.
 
 ## 5. Errores que cuestan caro
 

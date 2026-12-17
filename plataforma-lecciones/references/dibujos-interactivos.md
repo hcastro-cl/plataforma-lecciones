@@ -15,9 +15,28 @@ Cuando se pueda, llevan un dibujo las motivaciones, los ejemplos, los ejercicios
 
 - Colores: `#193958` (líneas y letras) y `#9dc3e6` (relleno); como relleno claro, `#e3eefa`. Letras de 24 o más en un ancho
   de 640: se leen desde el fondo de la sala.
-- Con `<title>`. Dentro del SVG, `<` se escribe `&lt;`. No entiende LaTeX: use texto y símbolos (`x²`, `√2`).
+- Con `<title>`. Dentro del SVG, `<` se escribe `&lt;`.
 - Sin scripts, atributos `on…`, `foreignObject`, `DOCTYPE` ni enlaces externos.
 - Ejemplo: [../assets/recursos/notas-ana.svg](../assets/recursos/notas-ana.svg).
+
+**Fórmulas dentro de un dibujo.** Un SVG no entiende `\( … \)`, y los scripts no corren dentro de una imagen: MathJax no sirve ahí. Se
+escribe el LaTeX en un `<g>` vacío y un programa lo convierte en trazos, con la misma letra de las diapositivas:
+
+```html
+<g data-tex="\frac{a}{b}" data-tamano="30" data-ancla="middle" transform="translate(120 80)" fill="#193958"></g>
+```
+
+```bash
+python3 scripts/formulas_svg.py RUTA/recursos/mi-dibujo.svg
+```
+
+- `transform` dice dónde se apoya el texto; `data-ancla`, qué parte queda en ese punto (`start`, `middle` o `end`), y `data-tamano`,
+  el tamaño de la letra. Necesita Chrome, Chromium o Edge.
+- El LaTeX queda en el archivo. Para cambiar la fórmula, edite `data-tex` (no los trazos) y **vuelva a correrlo**: mientras no lo haga, se
+  ve la anterior, o nada si es nueva. `revisar_leccion.py` avisa si falta.
+- Úselo para fracciones, raíces, sumatorias, potencias y letras de una fórmula. Las palabras y los números sueltos pueden ir en `<text>`.
+- Cada fórmula agrega unos 4 KB, menos si es corta. No hace falta convertir los dibujos que ya se leen bien.
+- El LaTeX se puede leer en el archivo: tampoco ahí escriba la respuesta de una pregunta.
 
 **No debe delatar la respuesta**, ni en el dibujo, ni en el `<title>`, ni en el `alt`. Ponga «?» en lo que se pregunta. Si la
 figura es la respuesta, va dentro de la solución. Los esquemas «antes → después» son los que más fallan.
@@ -57,7 +76,7 @@ Parta de [../assets/portada.svg](../assets/portada.svg):
 - **Fondo oscuro** en todo el ancho: el título es blanco y la insignia, casi blanca.
 - **Dibujo abajo a la derecha**, en tonos claros, dentro de x ≥ 750, y ≥ 330. Pruebe con el **título más largo** de la
   unidad: no deben tocarse.
-- Las reglas de los dibujos de la sección 1: escrito a mano, con comentarios, sin scripts ni enlaces. Puede llevar animación
+- Las reglas de los dibujos de la sección 1: escrito a mano, con comentarios, sin scripts ni enlaces. También puede llevar fórmulas. Puede llevar animación
   suave con CSS, que se detenga con `prefers-reduced-motion`.
 - Al imprimir no sale: la portada va en blanco con letras oscuras. No hay que hacer nada.
 

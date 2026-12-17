@@ -331,7 +331,14 @@ def revisar(ruta, minutos=None):
 
 
 def revisar_svg(archivo, linea, error):
-    texto = archivo.read_text(encoding="utf-8", errors="replace").lower()
+    original = archivo.read_text(encoding="utf-8", errors="replace")
+    if "data-tex=" in original:
+        sys.dont_write_bytecode = True
+        from formulas_svg import buscar
+        formulas = buscar(original)
+        if formulas is None or formulas[1]:
+            error(linea, f"el dibujo {archivo.name} tiene fórmulas sin convertir: corra formulas_svg.py")
+    texto = original.lower()
     for que, patron in (("<script>", r"<\s*script"), ("atributos on…", r"\son[a-z]+\s*="), ("<foreignObject>", r"<\s*foreignobject"),
                         ("DOCTYPE", r"<!(doctype|entity)"), ("enlaces externos", r"(href|src)\s*=\s*[\"']\s*(?!#)[a-z]*:?//")):
         if re.search(patron, texto):
