@@ -1,0 +1,26 @@
+/* Solo para el paquete sin servidor. Sin internet no están los iconos de los botones: se usan caracteres. */
+#fullscreen-button i::before { content: "\26F6"; font-style: normal; }
+#print-view-button i::before { content: "\2399"; font-style: normal; }
+.image-zoom-close i::before { content: "\2715"; font-style: normal; }
+
+.offline-problems {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 100000;
+    max-width: 640px;
+    max-height: 40vh;
+    overflow: auto;
+    padding: 12px 18px;
+    background: #fff4d6;
+    border: 2px solid #b7791f;
+    border-radius: 8px;
+    color: #3d2c00;
+    font: 15px/1.4 system-ui, sans-serif;
+    text-align: left;
+}
+
+.offline-problems ul {
+    margin: 6px 0 10px 18px;
+    padding: 0;
+}

@@ -46,17 +46,24 @@ Abra el asistente en la carpeta de la Plataforma, o en la del paquete sin servid
 
 ```text
 plataforma-lecciones/      la skill: SKILL.md, referencias, plantillas y programas de comprobación
+curso-nuevo-plataforma/    el paquete de ejemplo, listo para usar (lo genera el programa: no lo edite a mano)
 ejemplo/                   LEEME.txt y plan.md del paquete de ejemplo
 crear_curso_ejemplo.py     arma el paquete
 ```
 
 - **Si cambia una regla de las lecciones** en la Plataforma, actualice también la skill.
-- **Crear el paquete** (necesita el repositorio de la Plataforma, por omisión en la carpeta de al lado). La carpeta de destino
-  no debe existir. Hágalo de nuevo si cambian la skill o los estilos de la Plataforma:
+- **Si cambian la skill, `ejemplo/` o los estilos de la Plataforma**, rehaga el paquete, que lleva su propia copia de todo.
+  Necesita el repositorio de la Plataforma, por omisión en la carpeta de al lado:
 
   ```bash
-  python3 crear_curso_ejemplo.py ../curso-nuevo-plataforma --curso "Nombre del curso" --programa "Nombre de la carrera"
+  python3 crear_curso_ejemplo.py curso-nuevo-plataforma --actualizar
+  ```
+
+- **Un paquete con el nombre de un curso**, en una carpeta nueva fuera de este repositorio:
+
+  ```bash
+  python3 crear_curso_ejemplo.py ../mi-curso --curso "Nombre del curso" --programa "Nombre de la carrera"
   ```
 
 - El `.skill` es la carpeta `plataforma-lecciones` comprimida en formato zip.
-- Los archivos para descargar van en un *release*, no en el repositorio.
+- Los archivos `.zip` y `.skill` van en un *release*, no en el repositorio.

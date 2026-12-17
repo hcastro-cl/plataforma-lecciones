@@ -4,9 +4,11 @@
 Uso (para el responsable; necesita el repositorio de la Plataforma):
   python3 crear_curso_ejemplo.py CARPETA [--curso "Nombre del curso"] [--programa "Nombre del programa"]
                                  [--plataforma RUTA_DEL_REPOSITORIO]
+  python3 crear_curso_ejemplo.py curso-nuevo-plataforma --actualizar     # la copia de este repositorio
 
 Toma los programas de presentación del repositorio y las lecciones y la skill de esta carpeta. Vuelva a crearlo si cambian
-los estilos de la Plataforma o la skill. Crea también CARPETA.zip. No modifica el repositorio.
+los estilos de la Plataforma o la skill. Crea también CARPETA.zip. No modifica el repositorio de la Plataforma.
+--actualizar escribe sobre un paquete que ya existe: no lo use en uno donde alguien esté escribiendo su curso.
 """
 import argparse
 import json
@@ -33,10 +35,22 @@ def main():
     p.add_argument("--curso", default="Curso de ejemplo")
     p.add_argument("--programa", default="Programa")
     p.add_argument("--plataforma", type=Path, default=AQUI.parent / "Plataforma")
+    p.add_argument("--actualizar", action="store_true")
     o = p.parse_args()
-    destino = o.carpeta.resolve()
-    if destino.exists():
-        sys.exit(f"{destino} ya existe.")
+    final = o.carpeta.resolve()
+    if final.exists() and not o.actualizar:
+        sys.exit(f"{final} ya existe. Para rehacer el paquete de ejemplo, agregue --actualizar.")
+    if o.actualizar and not (final / "assets/offline.js").is_file():
+        sys.exit(f"{final} no es un paquete de ejemplo.")
+    with tempfile.TemporaryDirectory() as temporal:
+        armar(o, Path(temporal) / final.name)
+        shutil.copytree(Path(temporal) / final.name, final, dirs_exist_ok=True)
+    shutil.make_archive(str(final), "zip", final.parent, final.name)
+    peso = sum(f.stat().st_size for f in final.rglob("*") if f.is_file()) / 1048576
+    print(f"Listo: {final} ({peso:.1f} MB) y {final.name}.zip")
+
+
+def armar(o, destino):
     sys.path.insert(0, str(o.plataforma.resolve() / "tools"))
     sys.dont_write_bytecode = True
     import offline_package   # el que arma el paquete de VeranoI: se aprovecha su carpeta assets/
@@ -85,9 +99,6 @@ def main():
             "Este es un curso nuevo para la Plataforma, en un paquete sin servidor.\n"
             "Antes de crear o cambiar una lección, lea .claude/skills/plataforma-lecciones/SKILL.md y siga sus reglas.\n"
             "Lea también plan.md: ahí están el programa, la duración de las clases y las decisiones del curso.\n", encoding="utf-8")
-    shutil.make_archive(str(destino), "zip", destino.parent, destino.name)
-    peso = sum(f.stat().st_size for f in destino.rglob("*") if f.is_file()) / 1048576
-    print(f"Listo: {destino} ({peso:.1f} MB) y {destino.name}.zip")
 
 
 if __name__ == "__main__":

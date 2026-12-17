@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script src="../assets/offline.js"></script>
+<div class="slides">
+  <!-- Portada. El nombre del curso y el logo los agrega la Plataforma. Los colores y el dibujo son los de este módulo:
+       el mismo bloque va en todas sus lecciones. En papel la portada sale en blanco, sin el dibujo. -->
+  <section id="title-slide" class="mate-verano">
+    <style>
+      .portada-dibujo { display: none; }
+      @media screen {
+        html:not(.reveal-print) .reveal .slides section.mate-verano#title-slide {
+          background:
+            radial-gradient(circle at 88% 18%, rgba(255, 205, 120, 0.28), transparent 32%),
+            linear-gradient(135deg, #3b1f4f, #7a3b69);
+        }
+        html:not(.reveal-print) .portada-dibujo {
+          display: block;
+          position: absolute;
+          right: 48px;
+          bottom: 40px;
+          width: 38%;
+        }
+      }
+    </style>
+    <h1 class="title">Título de la lección</h1>
+    <p class="lesson-style">Qué podrá hacer el estudiante al terminar.</p>
+    <!-- Barras de datos y la línea de su promedio -->
+    <svg class="portada-dibujo" viewBox="0 0 480 260" aria-hidden="true">
+      <g fill="#ffd79a" fill-opacity="0.35" stroke="#ffe9c9" stroke-width="3">
+        <rect x="40" y="130" width="60" height="100" rx="6"/>
+        <rect x="125" y="80" width="60" height="150" rx="6"/>
+        <rect x="210" y="155" width="60" height="75" rx="6"/>
+        <rect x="295" y="50" width="60" height="180" rx="6"/>
+        <rect x="380" y="105" width="60" height="125" rx="6"/>
+      </g>
+      <line x1="20" y1="230" x2="460" y2="230" stroke="#ffe9c9" stroke-width="3"/>
+      <line x1="20" y1="104" x2="460" y2="104" stroke="#ffffff" stroke-width="4" stroke-dasharray="12 9"/>
+    </svg>
+  </section>
+
+  <section id="contenidos" class="mate-verano title-slide slide level1">
+    <h2 style="text-align: center;">Contenidos de la clase</h2>
+    <ul>
+      <li>Primer contenido</li>
+      <li>Segundo contenido</li>
+    </ul>
+    <details id="distribucion-tiempo" class="docente-plegable">
+      <summary>Tiempos sugeridos</summary>
+      <ul class="two-columns-gap" style="--gap: 0.4em;">
+        <li>3 min: inicio y contenidos</li>
+        <li>25 min: motivación, definición y ejemplo</li>
+        <li>9 min: Taller 1: trabajo</li>
+        <li>6 min: Taller 1: revisión</li>
+        <li>10 min: desafío final: trabajo</li>
+        <li>7 min: desafío final: solución</li>
+      </ul>
+      <p><strong>Total: 60 min</strong>: 41 de exposición y 19 de trabajo de los estudiantes.</p>
+    </details>
+  </section>
+
+  <!-- Tema 1. Para otro tema, repita estas cuatro diapositivas con otros id. -->
+
+  <section id="motivacion-tema-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">¿Pregunta que plantea el problema?</h3>
+    <p>Situación concreta, con datos.</p>
+    <p class="fragment"><strong>¿Pregunta que la lección responderá?</strong></p>
+  </section>
+
+  <section id="seccion-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Nombre del concepto</h3>
+    <p>Frase corta que conecta la motivación con la definición:</p>
+    <div class="definition">
+      <p>Enunciado de la definición, con una fórmula como \(x^2\).</p>
+    </div>
+  </section>
+
+  <section id="ejemplo-tema-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">De vuelta al problema</h3>
+    <div class="example">
+      <p>Enunciado completo de la motivación: situación, datos y pregunta.</p>
+      <details id="solucion-102-1" class="solution">
+        <summary>Solución</summary>
+        <p>Camino y resultado.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="taller-102-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Taller 1: tema del taller</h3>
+    <details id="tiempo-taller-102-1" class="docente-plegable docente-esquina">
+      <summary>Tiempo sugerido</summary>
+      <p>9 min de trabajo y 6 min para revisar.</p>
+    </details>
+    <div class="taller" data-block-number="1">
+      <ol class="spaced-list" style="--spacing: 0.15em;">
+        <li>Primera pregunta.</li>
+        <li>Segunda pregunta.</li>
+      </ol>
+      <details id="solucion-taller-102-1" class="solution">
+        <summary>Solución</summary>
+        <ol class="spaced-list" style="--spacing: 0.15em;">
+          <li>Respuesta a la primera.</li>
+          <li>Respuesta a la segunda.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="desafio-cierre" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Cierre: un desafío</h3>
+    <div class="challenge">
+      <p>Una sola pregunta, que use lo aprendido de un modo nuevo.</p>
+      <details id="solucion-102-2" class="solution">
+        <summary>Solución</summary>
+        <p>Respuesta justificada.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practica-102-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Sigue practicando por tu cuenta (1 de 1)</h3>
+    <div class="exercises">
+      <ol class="spaced-list" style="--spacing: 0.15em;">
+        <li>Primer ejercicio.</li>
+        <li>Segundo ejercicio.</li>
+      </ol>
+      <details id="solucion-practica-102-1" class="solution">
+        <summary>Solución</summary>
+        <ol class="spaced-list" style="--spacing: 0.15em;">
+          <li>Resultado del primero.</li>
+          <li>Resultado del segundo.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+</div>

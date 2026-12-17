@@ -1,0 +1,37 @@
+CURSO NUEVO PARA LA PLATAFORMA: PAQUETE DE EJEMPLO
+
+Sirve para escribir las lecciones de un curso en su computador, sin servidor. Se ven igual que en la Plataforma.
+
+EMPEZAR
+1. Descomprima el paquete en una carpeta suya.
+2. Abra con doble clic UnidadI/clase101.html. Es una lección corta y completa: recórrala con las flechas.
+   Los botones «Solución» y «Tiempos» los ve solo el profesor.
+3. Complete plan.md: programa, lista de lecciones y duración de las clases.
+4. UnidadI/clase102.html es una lección en blanco. Cópiela para cada lección nueva.
+
+QUÉ HAY
+  UnidadI/            lecciones (claseNNN.html); sus dibujos van en recursos/
+  plan.md             el plan del curso, para completar
+  assets/             lo necesario para ver las lecciones: no lo cambie
+  .claude/, CLAUDE.md, AGENTS.md     instrucciones para el asistente de IA (.claude puede no verse: está oculta)
+
+Para otra unidad, cree UnidadII/ junto a UnidadI/ y numere sus lecciones desde clase201.
+
+CON UN ASISTENTE DE IA
+Abra esta carpeta en el asistente (por ejemplo, Claude Code) y pida lo que necesita:
+  «Ayúdame a completar plan.md para un curso de estadística de un semestre.»
+  «Escribe la clase 102 sobre la mediana, siguiendo el plan.»
+  «Diseña una portada para este curso.»
+  «Revisa la clase 102: matemática, tiempos y que todo quepa.»
+Si no encuentra las instrucciones, dígale: «Lee .claude/skills/plataforma-lecciones/SKILL.md y síguelo».
+
+COMPROBAR UNA LECCIÓN
+- Si aparece el cuadro «Revise esta lección», corrija lo que dice.
+- Agregue ?revisar al final de la dirección, en la barra del navegador, y presione Enter: informa qué diapositivas no caben.
+- Revise usted la matemática y cada diapositiva: el asistente se equivoca.
+
+INTERNET
+Solo lo necesita GeoGebra. Sin internet se muestra una imagen en su lugar.
+
+ENTREGAR
+Comprima y envíe la carpeta completa. No la entregue a estudiantes ni la suba a un sitio público: trae las soluciones.

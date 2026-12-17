@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <title>Cuatro notas en barras y la línea de su promedio</title>
+  <!-- Escala: 40 por punto de nota, desde y = 270. Notas 4, 5, 5 y 3; promedio 4,25, en y = 100 -->
+  <g fill="#9dc3e6" stroke="#193958" stroke-width="3">
+    <rect x="60" y="110" width="80" height="160"/>
+    <rect x="170" y="70" width="80" height="200"/>
+    <rect x="280" y="70" width="80" height="200"/>
+    <rect x="390" y="150" width="80" height="120" fill="#e3eefa"/>
+  </g>
+  <line x1="40" y1="270" x2="500" y2="270" stroke="#193958" stroke-width="3"/>
+  <line x1="40" y1="100" x2="500" y2="100" stroke="#d97706" stroke-width="5" stroke-dasharray="12 8"/>
+  <g font-family="Georgia, serif" font-size="26" fill="#193958" text-anchor="middle">
+    <text x="100" y="304">4</text>
+    <text x="210" y="304">5</text>
+    <text x="320" y="304">5</text>
+    <text x="430" y="304">3</text>
+    <text x="570" y="108">promedio</text>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280">
+  <style>
+    .animated-trace {
+      animation: trace 7s linear infinite;
+    }
+
+    .node-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    .node-halo:nth-of-type(2) {
+      animation-delay: .45s;
+    }
+
+    .node-halo:nth-of-type(3) {
+      animation-delay: .9s;
+    }
+
+    @keyframes trace {
+      to { stroke-dashoffset: -420; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .15; transform: scale(.8); }
+      50% { opacity: .55; transform: scale(1.35); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animated-trace { display: none; }
+      .node-halo { animation: none; }
+    }
+  </style>
+  <g fill="none" stroke="#d8fbf3" stroke-linecap="round">
+    <path d="M75 220H435M115 255V35" stroke-width="2" opacity=".35"/>
+    <path d="M145 218C180 210 197 187 225 145S280 54 310 78 365 184 413 112" stroke-width="5" opacity=".65"/>
+    <path class="animated-trace" d="M145 218C180 210 197 187 225 145S280 54 310 78 365 184 413 112" stroke-width="2" stroke-dasharray="12 420" stroke-dashoffset="0" opacity=".9"/>
+    <path d="M225 145V220M310 78V220" stroke-width="2" stroke-dasharray="6 8" opacity=".4"/>
+    <circle class="node-halo" cx="225" cy="145" r="13" stroke-width="2" opacity=".15"/>
+    <circle class="node-halo" cx="310" cy="78" r="13" stroke-width="2" opacity=".15"/>
+    <circle class="node-halo" cx="413" cy="112" r="13" stroke-width="2" opacity=".15"/>
+    <circle cx="225" cy="145" r="8" fill="#d8fbf3" stroke="none" opacity=".8"/>
+    <circle cx="310" cy="78" r="8" fill="#d8fbf3" stroke="none" opacity=".8"/>
+    <circle cx="413" cy="112" r="8" fill="#d8fbf3" stroke="none" opacity=".8"/>
+  </g>
+  <g fill="#d8fbf3" font-family="sans-serif" font-size="23" opacity=".65">
+    <text x="430" y="249">x</text>
+    <text x="83" y="43">y</text>
+  </g>
+</svg>
