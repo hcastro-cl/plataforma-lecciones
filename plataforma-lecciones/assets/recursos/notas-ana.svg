@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="190" viewBox="0 0 640 190">
+  <title>Tres notas conocidas y una cuarta por rendir</title>
+  <!-- Una casilla por nota; la cuarta queda con «?» para no mostrar la respuesta -->
+  <g fill="#9dc3e6" stroke="#193958" stroke-width="3">
+    <rect x="40" y="30" width="110" height="80" rx="12"/>
+    <rect x="190" y="30" width="110" height="80" rx="12"/>
+    <rect x="340" y="30" width="110" height="80" rx="12"/>
+  </g>
+  <rect x="490" y="30" width="110" height="80" rx="12" fill="#ffffff" stroke="#193958" stroke-width="3" stroke-dasharray="8 6"/>
+  <g font-family="Georgia, serif" font-size="40" text-anchor="middle" fill="#193958">
+    <text x="95" y="84">4</text>
+    <text x="245" y="84">5</text>
+    <text x="395" y="84">5</text>
+    <text x="545" y="84">?</text>
+  </g>
+  <g font-family="Georgia, serif" font-size="24" text-anchor="middle" fill="#193958">
+    <text x="95" y="150">Prueba 1</text>
+    <text x="245" y="150">Prueba 2</text>
+    <text x="395" y="150">Prueba 3</text>
+    <text x="545" y="150">Prueba 4</text>
+  </g>
+</svg>

@@ -1,0 +1,227 @@
+<div class="slides">
+  <!-- Portada. El nombre del curso y el logo los agrega la Plataforma. Los colores y el dibujo son los de este módulo:
+       el mismo bloque va en todas sus lecciones. En papel la portada sale en blanco, sin el dibujo. -->
+  <section id="title-slide" class="mate-verano">
+    <style>
+      .portada-dibujo { display: none; }
+      @media screen {
+        html:not(.reveal-print) .reveal .slides section.mate-verano#title-slide {
+          background:
+            radial-gradient(circle at 88% 18%, rgba(255, 205, 120, 0.28), transparent 32%),
+            linear-gradient(135deg, #3b1f4f, #7a3b69);
+        }
+        html:not(.reveal-print) .portada-dibujo {
+          display: block;
+          position: absolute;
+          right: 48px;
+          bottom: 40px;
+          width: 38%;
+        }
+      }
+    </style>
+    <h1 class="title">Promedio</h1>
+    <p class="lesson-style">Calcular promedios y usarlos para encontrar un dato que falta.</p>
+    <!-- Barras de datos y la línea de su promedio -->
+    <svg class="portada-dibujo" viewBox="0 0 480 260" aria-hidden="true">
+      <g fill="#ffd79a" fill-opacity="0.35" stroke="#ffe9c9" stroke-width="3">
+        <rect x="40" y="130" width="60" height="100" rx="6"/>
+        <rect x="125" y="80" width="60" height="150" rx="6"/>
+        <rect x="210" y="155" width="60" height="75" rx="6"/>
+        <rect x="295" y="50" width="60" height="180" rx="6"/>
+        <rect x="380" y="105" width="60" height="125" rx="6"/>
+      </g>
+      <line x1="20" y1="230" x2="460" y2="230" stroke="#ffe9c9" stroke-width="3"/>
+      <line x1="20" y1="104" x2="460" y2="104" stroke="#ffffff" stroke-width="4" stroke-dasharray="12 9"/>
+    </svg>
+  </section>
+
+  <section id="contenidos" class="mate-verano title-slide slide level1">
+    <h2 style="text-align: center;">Contenidos de la clase</h2>
+    <ul>
+      <li>Promedio de una lista de números</li>
+      <li>Encontrar un dato a partir del promedio</li>
+    </ul>
+    <details id="distribucion-tiempo" class="docente-plegable">
+      <summary>Tiempos sugeridos</summary>
+      <ul class="two-columns-gap" style="--gap: 0.4em;">
+        <li>3 min: inicio y contenidos</li>
+        <li>16 min: motivación y promedio</li>
+        <li>10 min: las notas de Ana y el explorador</li>
+        <li>8 min: Taller 1: trabajo</li>
+        <li>6 min: Taller 1: revisión</li>
+        <li>10 min: desafío final: trabajo</li>
+        <li>7 min: desafío final: solución</li>
+      </ul>
+      <p><strong>Total: 60 min</strong>: 42 de exposición (incluye revisar el taller y el desafío) y 18 de trabajo de los estudiantes. «Sigue practicando por tu cuenta» no suma tiempo.</p>
+    </details>
+  </section>
+
+  <!-- Tema 1: motivación -> definición -> ejemplo que vuelve a la motivación -> taller -->
+
+  <section id="motivacion-promedio" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">¿Qué nota necesita Ana?</h3>
+    <p>Ana tiene un 4, un 5 y un 5 en tres pruebas que valen lo mismo. Falta la cuarta.</p>
+    <p style="text-align: center;"><img data-src="recursos/notas-ana.svg" style="width: 50%;" alt="Cuatro casillas: las tres primeras pruebas tienen las notas 4, 5 y 5; la cuarta tiene un signo de interrogación."></p>
+    <p class="fragment"><strong>¿Qué nota necesita en la cuarta para terminar con promedio 5?</strong></p>
+  </section>
+
+  <section id="seccion-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Promedio</h3>
+    <p>Para responder a Ana, hay que precisar cómo se calcula un promedio:</p>
+    <div class="definition">
+      <p>El <strong>promedio</strong> de los números \(x_1,x_2,\ldots,x_n\) es \[\bar x=\frac{x_1+x_2+\cdots+x_n}{n}.\]</p>
+    </div>
+    <p>Al multiplicar por \(n\) se obtiene una forma útil cuando falta un dato:</p>
+    <div class="proposition">
+      <p>La suma de los \(n\) números es \(x_1+x_2+\cdots+x_n=n\,\bar x\).</p>
+    </div>
+    <div class="proof">
+      <p>Basta multiplicar por \(n\) ambos lados de la definición.</p>
+    </div>
+  </section>
+
+  <section id="ejemplo-notas" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">De vuelta a las notas de Ana</h3>
+    <div class="example">
+      <p>Ana tiene un 4, un 5 y un 5 en tres pruebas que valen lo mismo. ¿Qué nota necesita en la cuarta para terminar con promedio 5?</p>
+      <details id="solucion-999-1" class="solution">
+        <summary>Solución</summary>
+        <p>Con promedio 5, las cuatro notas deben sumar \(4\cdot5=20\).</p>
+        <p>Ya suma \(4+5+5=14\), así que necesita un \(20-14=6\).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="explorar-notas" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Explora: la cuarta nota</h3>
+    <p>Mueve la cuarta nota. La línea punteada es el promedio de las cuatro. ¿Cuánto sube cuando la nota sube un punto?</p>
+    <p style="text-align: center;"><label>Cuarta nota <input id="ggb-999-nota" type="range" min="1" max="7" step="0.5" value="3" style="width: 260px;"></label> &nbsp; <strong id="ggb-999-promedio">Promedio: 4,25</strong></p>
+    <div class="ggb-wrapper" style="width: 900px; height: 430px; margin-bottom: 0;">
+      <div id="ggb-element-999" style="width: 900px; height: 430px;"></div>
+      <img id="ggb-imagen-999" class="ggb-print-img" src="recursos/explorar-notas.svg" alt="Gráfico de barras con las notas 4, 5, 5 y 3, y una línea punteada en su promedio." style="width: 70%;">
+    </div>
+  </section>
+
+  <section id="taller-999-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Taller 1: promedios</h3>
+    <details id="tiempo-taller-999-1" class="docente-plegable docente-esquina">
+      <summary>Tiempo sugerido</summary>
+      <p>8 min de trabajo y 6 min para revisar.</p>
+    </details>
+    <div class="taller" data-block-number="1">
+      <ol class="spaced-list" style="--spacing: 0.15em;">
+        <li>Calcula el promedio de cada lista:
+          <ol class="spaced-list two-columns" style="--spacing: 0.15em;">
+            <li>\(3,\ 8,\ 10\)</li>
+            <li>\(-2,\ 0,\ 5,\ 9\)</li>
+          </ol>
+        </li>
+        <li>Cinco cajas pesan en promedio 12 kg. Se retira una de 20 kg. ¿Cuánto pesan en promedio las que quedan?</li>
+      </ol>
+      <details id="solucion-taller-999-1" class="solution">
+        <summary>Solución</summary>
+        <ol class="spaced-list" style="--spacing: 0.15em;">
+          <li>Promedios:
+            <ol class="spaced-list two-columns" style="--spacing: 0.15em;">
+              <li>\(\frac{21}{3}=7\)</li>
+              <li>\(\frac{12}{4}=3\)</li>
+            </ol>
+          </li>
+          <li>Las cinco pesan \(5\cdot12=60\) kg. Quedan cuatro que pesan \(60-20=40\) kg: su promedio es 10 kg.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="desafio-promedio" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Cierre: un desafío</h3>
+    <div class="challenge">
+      <p>Un curso tiene promedio 5 y otro tiene promedio 6. Alguien afirma que el promedio de todos los estudiantes juntos es 5,5. ¿Cuándo tiene razón? Justifica.</p>
+      <details id="solucion-999-2" class="solution">
+        <summary>Solución</summary>
+        <p>Si los cursos tienen \(m\) y \(k\) estudiantes, el promedio conjunto es \(\frac{5m+6k}{m+k}\).</p>
+        <p>Es igual a \(5{,}5\) cuando \(5m+6k=5{,}5m+5{,}5k\), es decir, cuando \(m=k\): solo si los cursos tienen igual cantidad de estudiantes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practica-999-1" class="mate-verano slide level3 frame">
+    <h3 style="text-align: center;">Sigue practicando por tu cuenta (1 de 1)</h3>
+    <div class="exercises">
+      <ol class="spaced-list" style="--spacing: 0.15em;">
+        <li>El promedio de tres números es 7 y dos de ellos son 4 y 9. Encuentra el tercero.</li>
+        <li>Si a cada número de una lista se le suma 2, ¿qué pasa con el promedio?</li>
+      </ol>
+      <details id="solucion-practica-999-1" class="solution">
+        <summary>Solución</summary>
+        <ol class="spaced-list" style="--spacing: 0.15em;">
+          <li>Suman \(3\cdot7=21\), y el que falta es \(21-13=8\).</li>
+          <li>También aumenta en 2: la suma crece \(2n\) y, al dividir por \(n\), queda \(\bar x+2\).</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- La Plataforma solo ejecuta los scripts que contienen la palabra GGBApplet; los demás los elimina.
+       GeoGebra necesita internet: si no carga, se muestra la imagen, que también es la que se imprime. -->
+  <script>
+  (function () {
+    const ANCHO = 900, ALTO = 430;
+    const mostrarImagen = () => {
+      document.getElementById('ggb-element-999').style.display = 'none';
+      document.getElementById('ggb-imagen-999').style.display = 'block';
+      document.getElementById('ggb-999-nota').disabled = true;
+    };
+
+    function construir(api) {
+      const E = comando => api.evalCommand(comando);
+      E('n = 3');
+      [4, 5, 5].forEach((nota, i) => {
+        E(`b${i + 1} = Polygon((${i + 0.6}, 0), (${i + 1.4}, 0), (${i + 1.4}, ${nota}), (${i + 0.6}, ${nota}))`);
+      });
+      E('b4 = Polygon((3.6, 0), (4.4, 0), (4.4, n), (3.6, n))');
+      E('promedio: y = (14 + n) / 4');
+      api.getAllObjectNames().forEach(nombre => {
+        api.setLabelVisible(nombre, false);
+        api.setFixed(nombre, true, false);
+        if (api.getObjectType(nombre) === 'point') api.setVisible(nombre, false);
+      });
+      api.setVisible('n', false);
+      ['b1', 'b2', 'b3', 'b4'].forEach(b => { api.setColor(b, 25, 57, 88); api.setFilling(b, b === 'b4' ? 0.15 : 0.45); });
+      api.setColor('promedio', 217, 119, 6);
+      api.setLineStyle('promedio', 1);
+      api.setLineThickness('promedio', 6);
+      api.setGridVisible(false);
+      api.setAxesVisible(false, true);
+      api.setCoordSystem(-0.5, 6.5, -0.5, 7.5);
+
+      const control = document.getElementById('ggb-999-nota');
+      const actualizar = () => {
+        const nota = Number(control.value);
+        api.setValue('n', nota);
+        document.getElementById('ggb-999-promedio').textContent = 'Promedio: ' + ((14 + nota) / 4).toLocaleString('es-CL', { maximumFractionDigits: 3 });
+      };
+      control.addEventListener('input', actualizar);
+      // Que las flechas del teclado muevan el control y no la presentación.
+      control.addEventListener('keydown', evento => evento.stopPropagation());
+      actualizar();
+    }
+
+    function iniciar(intentos) {
+      const visor = document.getElementById('reveal-container');
+      if (typeof GGBApplet === 'undefined' || !visor || visor.style.display === 'none') {
+        if (intentos < 150) setTimeout(() => iniciar(intentos + 1), 100);
+        else mostrarImagen();
+        return;
+      }
+      new GGBApplet({
+        appName: 'classic', perspective: 'G', width: ANCHO, height: ALTO, language: 'es', borderColor: '#ffffff',
+        showToolBar: false, showMenuBar: false, showAlgebraInput: false, showResetIcon: false, showZoomButtons: false,
+        enableRightClick: false, enableLabelDrags: false, enableShiftDragZoom: false, disableAutoScale: true,
+        appletOnLoad: api => { construir(api); document.getElementById('ggb-element-999').dataset.listo = 'si'; }
+      }, true).inject('ggb-element-999');
+    }
+    iniciar(0);
+  })();
+  </script>
+</div>

@@ -1,0 +1,62 @@
+# Lecciones de la Plataforma, con un asistente de IA
+
+Una **skill**: instrucciones para que un asistente de IA ayude a crear, editar y revisar lecciones y cursos de la Plataforma
+del Instituto de Matemáticas. Y un **paquete de ejemplo** para empezar un curso nuevo. No hace falta saber programar.
+
+## Descargar
+
+En [Releases](../../releases/latest):
+
+| Archivo | Para quién |
+|---|---|
+| `curso-nuevo-plataforma.zip` | Quien va a escribir un **curso nuevo**. Trae la skill, una lección completa, una en blanco y un plan para completar. Se abre con doble clic, sin servidor: empiece por `LEEME.txt`. |
+| `plataforma-lecciones.skill` | Quien ya trabaja con las lecciones de la Plataforma y solo necesita la skill. |
+
+## Instalar la skill
+
+El paquete de ejemplo ya la trae instalada: basta abrir su carpeta en Claude Code.
+
+- **Claude Code** (terminal o VS Code): copie la carpeta `plataforma-lecciones` dentro de `.claude/skills/` de su carpeta
+  personal (en Windows, `C:\Users\SuNombre\.claude\skills\`). Abra una conversación nueva.
+- **Aplicación de Claude o claude.ai:** suba `plataforma-lecciones.skill` en la sección de skills de la configuración, si su
+  cuenta lo permite.
+- **Otro asistente** que pueda leer archivos: deje la carpeta a su alcance y empiece con «Lee completo
+  plataforma-lecciones/SKILL.md y síguelo».
+
+## Usar
+
+Abra el asistente en la carpeta de la Plataforma, o en la del paquete sin servidor que le enviaron, y pida lo que necesita:
+
+- «En la clase 209, la diapositiva del término general se desborda con la solución abierta.»
+- «Agrega a la clase 205 un taller de dos preguntas sobre trinomios, con su solución.»
+- «Revisa la clase 108: matemática, tiempos y que todo quepa.»
+- «Quiero armar un curso nuevo de estadística. ¿Por dónde empezamos?»
+
+## Qué se necesita
+
+- Python 3.8 o posterior, para las comprobaciones.
+- Chrome, Chromium o Edge, para medir si las diapositivas caben.
+
+## Cuidado
+
+- El asistente se equivoca: **revise siempre la matemática y recorra las diapositivas** antes de usarlas en clase.
+- Las lecciones y el paquete traen las soluciones. No los entregue a estudiantes ni los suba a sitios públicos.
+
+## Para quien mantiene este repositorio
+
+```text
+plataforma-lecciones/      la skill: SKILL.md, referencias, plantillas y programas de comprobación
+ejemplo/                   LEEME.txt y plan.md del paquete de ejemplo
+crear_curso_ejemplo.py     arma el paquete
+```
+
+- **Si cambia una regla de las lecciones** en la Plataforma, actualice también la skill.
+- **Crear el paquete** (necesita el repositorio de la Plataforma, por omisión en la carpeta de al lado). La carpeta de destino
+  no debe existir. Hágalo de nuevo si cambian la skill o los estilos de la Plataforma:
+
+  ```bash
+  python3 crear_curso_ejemplo.py ../curso-nuevo-plataforma --curso "Nombre del curso" --programa "Nombre de la carrera"
+  ```
+
+- El `.skill` es la carpeta `plataforma-lecciones` comprimida en formato zip.
+- Los archivos para descargar van en un *release*, no en el repositorio.

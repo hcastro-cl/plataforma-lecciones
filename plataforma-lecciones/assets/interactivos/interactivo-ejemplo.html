@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorador de promedio</title>
+  <link rel="stylesheet" href="../../../../../../../styles/style.css">
+</head>
+<body class="mate-verano-interactivo">
+  <div class="controles">
+    <label>Primer número <input id="uno" type="range" min="0" max="10" value="2"><span id="valor-uno">2</span></label>
+    <label>Segundo número <input id="dos" type="range" min="0" max="10" value="8"><span id="valor-dos">8</span></label>
+  </div>
+  <svg viewBox="0 0 700 120" role="img" aria-labelledby="titulo descripcion">
+    <title id="titulo">Dos números y su promedio en la recta</title>
+    <desc id="descripcion">Los números 2 y 8, con promedio 5.</desc>
+    <line x1="50" y1="60" x2="650" y2="60" stroke="#304050" stroke-width="3"/>
+    <circle id="punto-uno" cx="170" cy="60" r="9" fill="#1d71b8"/>
+    <circle id="punto-dos" cx="530" cy="60" r="9" fill="#1d71b8"/>
+    <path id="punto-promedio" d="M 0 12 l 11 20 h -22 z" transform="translate(350 60)" fill="#d97706"/>
+  </svg>
+  <output id="resultado" aria-live="polite">Promedio: 5</output>
+  <noscript>Para mover los números, activa JavaScript. El promedio de 2 y 8 es 5.</noscript>
+  <script>
+    const entrada = id => document.getElementById(id);
+    const posicion = valor => 50 + 60 * valor;
+    const numero = valor => valor.toLocaleString('es-CL');
+
+    function actualizar() {
+      const a = Number(entrada('uno').value), b = Number(entrada('dos').value), promedio = (a + b) / 2;
+      entrada('valor-uno').textContent = a;
+      entrada('valor-dos').textContent = b;
+      entrada('punto-uno').setAttribute('cx', posicion(a));
+      entrada('punto-dos').setAttribute('cx', posicion(b));
+      entrada('punto-promedio').setAttribute('transform', `translate(${posicion(promedio)} 60)`);
+      entrada('resultado').textContent = `Promedio: ${numero(promedio)}`;
+      entrada('descripcion').textContent = `Los números ${a} y ${b}, con promedio ${numero(promedio)}.`;
+    }
+
+    document.querySelectorAll('input').forEach(input => input.addEventListener('input', actualizar));
+    actualizar();
+  </script>
+</body>
+</html>
