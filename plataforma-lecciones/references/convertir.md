@@ -90,8 +90,8 @@ persona si no alcanza la clase.
 
 **Talleres:**
 
-- Si la lección no tiene, está bien: es decisión del profesor. No los agregue ni insista. La distribución termina entonces en
-  «Total: N min», sin separar exposición y trabajo, y el aviso de `revisar_leccion.py` es esperable.
+- Si la lección no tiene, está bien: es decisión del profesor. No los agregue ni insista. El aviso de
+  `revisar_leccion.py` es esperable.
 - Si ya los tiene, conserve sus preguntas y agregue a cada uno su tiempo y su solución: las pruebas de la Plataforma
   exigen los dos. Escriba la solución si falta, y dígalo en el informe.
 

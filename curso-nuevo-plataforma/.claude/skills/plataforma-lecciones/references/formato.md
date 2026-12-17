@@ -94,14 +94,15 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
   <summary>Tiempos sugeridos</summary>
   <ul class="two-columns-gap" style="--gap: 0.4em;">
     <li>3 min: inicio y contenidos</li>
-    <li>6 min: Taller 1: trabajo</li>
-    <li>4 min: Taller 1: revisión</li>
+    <li>10 min: Taller 1 (trabajo y revisión)</li>
     <!-- … hasta sumar la duración de esta clase (en el ejemplo, 60) -->
   </ul>
-  <p><strong>Total: 60 min</strong>: 42 de exposición y 18 de trabajo de los estudiantes.</p>
+  <p><strong>Total: 60 min</strong>.</p>
 </details>
 ```
 
+- **Cada taller es una sola línea,** con el tiempo de trabajo y revisión juntos. El total no separa exposición
+  y trabajo. **El desafío no lleva tiempo.** (Algunas lecciones anteriores los separan: no las cambie sin que se lo pidan.)
 - La clase `docente-plegable` y el `id` hacen que los estudiantes no lo reciban: no omita ninguno. No hay que registrarlo.
 - El texto del botón no lleva números ni «(docente)». Sin `open`.
 - **Ningún texto visible dice «N min» o «N minutos»**, tampoco un problema: las pruebas lo toman por un tiempo filtrado.
@@ -116,7 +117,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
   <h3 style="text-align: center;">Taller 1: términos y sumas</h3>
   <details id="tiempo-taller-210-1" class="docente-plegable docente-esquina">
     <summary>Tiempo sugerido</summary>
-    <p>6 min de trabajo y 4 min para revisar.</p>
+    <p>10 min, con la revisión.</p>
   </details>
   <div class="taller" data-block-number="1">
     <ol class="spaced-list" style="--spacing: 0.15em;">
@@ -151,7 +152,7 @@ Solo si no cabe, quítela de ahí y póngala en la siguiente. Fuera del bloque p
 
 Los dos son opcionales: pregunte antes si van (SKILL.md, sección 2).
 
-- «Cierre: un desafío»: bloque `challenge`.
+- «Cierre: un desafío»: bloque `challenge`, sin tiempo. Se entrega al final de la clase para que lo piensen después.
 - «Sigue practicando por tu cuenta (k de n)»: bloque `exercises` (no `taller`), sin tiempo, con sus soluciones plegadas.
 
 ## 8. Fórmulas

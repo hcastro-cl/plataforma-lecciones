@@ -60,7 +60,7 @@ talleres caben.
 
 **Desafío y práctica: pregunte si van.** El desafío de cierre y «Sigue practicando por tu cuenta» son **opcionales**, y los decide la
 persona. Pregunte por cada uno en el mismo mensaje que la duración: «¿Quiere cerrar con un desafío? ¿Y agregar ejercicios para que
-practiquen por su cuenta?». Puede recomendarlos en una frase (el desafío ocupa tiempo de la clase; la práctica, no), pero no los
+practiquen por su cuenta?». Ninguno de los dos ocupa tiempo de la clase. Puede recomendarlos en una frase, pero no los
 agregue sin respuesta ni insista si dice que no.
 
 - Si la persona dice que su respuesta vale para todo el curso, o `plan.md` ya dice sí o no, no repita la pregunta: diga qué hará.

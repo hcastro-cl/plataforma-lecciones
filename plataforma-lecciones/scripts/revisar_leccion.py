@@ -286,6 +286,14 @@ def revisar(ruta, minutos=None):
         partes = [int(m.group(1)) for n in tiempos.todos() if n.tag == "li" for m in [re.match(r"(\d+) min", n.texto())] if m]
         if minutos and partes and sum(partes) != minutos:
             error(tiempos.linea, f"los tiempos suman {sum(partes)}, no {minutos}")
+        for n in nodos:   # el tiempo de cada taller es el mismo en la lista y en su diapositiva (en una línea, o trabajo y revisión aparte)
+            taller = re.match(r"tiempo-taller-.*-(\d+)$", n.id or "")
+            if taller:
+                lista = [int(m.group(1)) for x in tiempos.todos() if x.tag == "li"
+                         for m in [re.match(rf"(\d+) min: Taller {taller.group(1)}\b", x.texto())] if m]
+                propio = sum(map(int, re.findall(r"(\d+) min\b", n.texto())))
+                if lista and sum(lista) != propio:
+                    error(n.linea, f"el Taller {taller.group(1)} dura {propio} min en su diapositiva y {sum(lista)} en los tiempos sugeridos")
         reparto = re.search(r"(\d+) (?:min )?de exposición.*?(\d+) (?:min )?de trabajo", tiempos.texto())
         if reparto:
             expo, trabajo = int(reparto.group(1)), int(reparto.group(2))
