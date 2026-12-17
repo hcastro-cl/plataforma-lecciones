@@ -1,51 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280">
-  <style>
-    .animated-trace {
-      animation: trace 7s linear infinite;
-    }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <title>Fondo general de las portadas</title>
+  <!-- Es el fondo de la portada de las lecciones del estilo instmat cuya unidad no tiene su propio portada.svg. Debe servir para
+       cualquier curso. El título va encima, a la izquierda, en letras claras. Se ajusta desde la esquina inferior derecha. -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22303f"/>
+      <stop offset="1" stop-color="#3c536b"/>
+    </linearGradient>
+    <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="1150" cy="96" r="390">
+      <stop offset="0" stop-color="#9dc3e6" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#9dc3e6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#fondo)"/>
+  <rect width="1280" height="640" fill="url(#luz)"/>
 
-    .node-halo {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulse 2.8s ease-in-out infinite;
-    }
-
-    .node-halo:nth-of-type(2) {
-      animation-delay: .45s;
-    }
-
-    .node-halo:nth-of-type(3) {
-      animation-delay: .9s;
-    }
-
-    @keyframes trace {
-      to { stroke-dashoffset: -420; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: .15; transform: scale(.8); }
-      50% { opacity: .55; transform: scale(1.35); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .animated-trace { display: none; }
-      .node-halo { animation: none; }
-    }
-  </style>
-  <g fill="none" stroke="#d8fbf3" stroke-linecap="round">
-    <path d="M75 220H435M115 255V35" stroke-width="2" opacity=".35"/>
-    <path d="M145 218C180 210 197 187 225 145S280 54 310 78 365 184 413 112" stroke-width="5" opacity=".65"/>
-    <path class="animated-trace" d="M145 218C180 210 197 187 225 145S280 54 310 78 365 184 413 112" stroke-width="2" stroke-dasharray="12 420" stroke-dashoffset="0" opacity=".9"/>
-    <path d="M225 145V220M310 78V220" stroke-width="2" stroke-dasharray="6 8" opacity=".4"/>
-    <circle class="node-halo" cx="225" cy="145" r="13" stroke-width="2" opacity=".15"/>
-    <circle class="node-halo" cx="310" cy="78" r="13" stroke-width="2" opacity=".15"/>
-    <circle class="node-halo" cx="413" cy="112" r="13" stroke-width="2" opacity=".15"/>
-    <circle cx="225" cy="145" r="8" fill="#d8fbf3" stroke="none" opacity=".8"/>
-    <circle cx="310" cy="78" r="8" fill="#d8fbf3" stroke="none" opacity=".8"/>
-    <circle cx="413" cy="112" r="8" fill="#d8fbf3" stroke="none" opacity=".8"/>
+  <!-- Triángulo inscrito en una circunferencia, con su diámetro como base: es rectángulo (teorema de Tales) -->
+  <g fill="none" stroke="#e3eefa" stroke-width="4" stroke-linejoin="round">
+    <circle cx="1090" cy="462" r="122" opacity="0.75"/>
+    <path d="M968 462H1212L1151 356.3Z" fill="#9dc3e6" fill-opacity="0.22"/>
+    <path d="M1138 363.8L1145.5 376.8L1158.5 369.3" stroke="#ffd180"/>
   </g>
-  <g fill="#d8fbf3" font-family="sans-serif" font-size="23" opacity=".65">
-    <text x="430" y="249">x</text>
-    <text x="83" y="43">y</text>
+  <g fill="#ffd180">
+    <circle cx="968" cy="462" r="7"/>
+    <circle cx="1212" cy="462" r="7"/>
+    <circle cx="1151" cy="356.3" r="7"/>
+    <circle cx="1090" cy="462" r="5"/>
+  </g>
+
+  <!-- Símbolos: pi, raíz, suma e infinito. Son trazos, no letras, para que se vean igual en todos los equipos -->
+  <g fill="none" stroke="#e3eefa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+    <path d="M768 402Q774 388 788 388H832 M790 388Q790 420 780 438 M815 388V428Q816 438 828 435"/>
+    <path d="M868 418L878 412L892 440L908 382H946"/>
+    <path d="M830 502V490H776L808 530L776 570H830V558"/>
+    <path d="M908 530C894 512 872 512 872 530S894 548 908 530S944 512 944 530S922 548 908 530Z"/>
   </g>
 </svg>

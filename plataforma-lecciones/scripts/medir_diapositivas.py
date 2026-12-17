@@ -54,6 +54,7 @@ const pausa = ms => new Promise(r => setTimeout(r, ms));
     const portada = document.querySelector('#title-slide.instmat');   // la arma el servidor: insignia, título y logo
     if (portada) {
       portada.querySelectorAll('p.subtitle, p.lesson-style').forEach(n => n.remove());
+      if (__PORTADA__) portada.style.setProperty('--portada', 'url("' + new URL('portada.svg', document.baseURI).href + '") right bottom / cover no-repeat #193958');
       portada.insertAdjacentHTML('afterbegin', '<p class="cover-badge">Nombre del curso - Programa</p>');
       portada.insertAdjacentHTML('beforeend', '<p class="main-logo"><img src="__WEB__/images/logoINSTMAT-color.png" alt=""></p>');
     }
@@ -153,6 +154,7 @@ def main():
     carpetas, web, base = ubicar(leccion)
     texto = CABECERA.sub("", leccion.read_text(encoding="utf-8"))
     pagina = (PAGINA.replace("__BASE__", base).replace("__WEB__", web)
+              .replace("__PORTADA__", json.dumps((leccion.parent / "portada.svg").is_file()))
               .replace("__GEOGEBRA__", GEOGEBRA if args.ver and "GGBApplet" in texto else "")
               .replace("__VER__", json.dumps(args.ver[0] if args.ver else None)).replace("__LECCION__", texto))
     resultado, listo = {}, threading.Event()

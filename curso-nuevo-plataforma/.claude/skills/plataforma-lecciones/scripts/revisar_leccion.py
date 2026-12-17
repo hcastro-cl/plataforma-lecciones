@@ -117,7 +117,7 @@ def revisar(ruta, minutos=None):
     portada = next((n for n in nodos if n.id == "title-slide"), None)
     antiguas = [n for n in nodos if n.clases & {ANTIGUA, ANTIGUA + "-interactivo"}]
     if antiguas:
-        error(antiguas[0].linea, f"la clase «{ANTIGUA}» ahora se llama «instmat»: reemplácela en todo el archivo ({len(antiguas)} diapositivas), también en el <style>")
+        error(antiguas[0].linea, f"la clase «{ANTIGUA}» ahora se llama «instmat»: reemplácela en todo el archivo ({len(antiguas)} diapositivas)")
         for n in antiguas:   # se revisa el resto como si ya estuviera cambiada
             n.clases = {c.replace(ANTIGUA, "instmat") for c in n.clases}
     nuevo = bool(portada and "instmat" in portada.clases)
@@ -198,6 +198,16 @@ def revisar(ruta, minutos=None):
         return "otro", errores, avisos
 
     # ---- formato nuevo (instmat) ----
+    fondo = ruta.parent / "portada.svg"
+    if fondo.is_file():
+        revisar_svg(fondo, 0, error)
+        if not re.search(r"viewBox\s*=\s*[\"']0 0 1280 640[\"']", fondo.read_text(encoding="utf-8", errors="replace")):
+            aviso(0, 'portada.svg debería tener viewBox="0 0 1280 640": con otra forma se recorta')
+    else:
+        aviso(0, "la unidad no tiene portada.svg: se verá la portada general")
+    for n in nodos:
+        if n.tag == "style":
+            aviso(n.linea, "evite <style>: el fondo de la portada va en portada.svg y lo demás, con las clases que ya existen")
     for n in nodos:
         if n.tag in PROHIBIDAS:
             error(n.linea, f"no se admite <{n.tag}> en una lección")

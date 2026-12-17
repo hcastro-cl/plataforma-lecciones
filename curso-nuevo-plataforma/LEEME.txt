@@ -11,6 +11,7 @@ EMPEZAR
 
 QUÉ HAY
   UnidadI/            lecciones (claseNNN.html); sus dibujos van en recursos/
+  UnidadI/portada.svg el fondo de la portada de todas las lecciones de la unidad
   plan.md             el plan del curso, para completar
   LICENCIA.md         condiciones de uso; el curso que usted escriba es suyo
   assets/             lo necesario para ver las lecciones: no lo cambie

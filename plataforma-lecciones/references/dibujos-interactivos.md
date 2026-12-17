@@ -1,6 +1,6 @@
 # Dibujos, portada, scripts e interactivos
 
-Contenido: 1. Dibujos · 2. Portada del curso · 3. Scripts y GeoGebra · 4. Interactivos aparte
+Contenido: 1. Dibujos · 2. Portada de la unidad · 3. Scripts y GeoGebra · 4. Interactivos aparte
 
 ## 1. Dibujos (todos los cursos)
 
@@ -30,24 +30,39 @@ Si el mismo objeto aparece en dos dibujos, dibújelo igual. Si se repite dentro 
 
 Antes de borrar o cambiar un dibujo, busque qué lecciones lo usan. Si deja de usarse, avise o bórrelo con el cambio.
 
-## 2. Portada del curso (formato nuevo)
+## 2. Portada de la unidad: `portada.svg` (formato nuevo)
 
-Cada curso puede tener su portada, con colores y un dibujo que evoquen sus contenidos: barras y un promedio en estadística,
-una curva y su tangente en cálculo, sólidos en geometría. La distribución (insignia, título, logo) es común y no se cambia.
-VeranoI conserva la suya, que está en la hoja de estilos.
+El fondo de la portada es **un solo archivo, `portada.svg`, en la carpeta de la unidad**, junto a las lecciones. Vale para todas
+ellas: cambiarlo las cambia todas. No se menciona en el HTML: la Plataforma lo encuentra por su nombre. En la lección queda solo el
+título:
 
-Copie la portada de [../assets/clase999.html](../assets/clase999.html) y cambie solo:
+```html
+<section id="title-slide" class="instmat">
+  <h1 class="title">Promedio</h1>
+  <p class="lesson-style">Qué podrá hacer el estudiante al terminar.</p>
+</section>
+```
 
-- los **colores** del fondo en el `<style>`. Que sean oscuros: el título es blanco y la insignia, casi blanca;
-- el **dibujo**, un `<svg class="portada-dibujo" aria-hidden="true">` escrito dentro de la diapositiva, en tonos claros.
+Cada curso, o cada unidad, puede tener el suyo, con colores y un dibujo que evoquen sus contenidos: barras y un promedio en
+estadística, una curva y su tangente en cálculo, sólidos en geometría. La distribución (insignia, título, logo) es común.
 
-Reglas:
+**Antes de crear uno, mire si la unidad ya lo tiene**: si está, no lo cambie por una sola lección. Para una unidad nueva de un
+curso que ya tiene portada, proponga copiar la de la otra unidad. Si no hay ninguno, la
+lección muestra una portada general de matemáticas: funciona, pero conviene que cada unidad tenga la suya.
 
-- **La misma en todas las lecciones del curso.** Acuérdela con el profesor en la primera lección, anótela en `plan.md` y
-  cópiela idéntica; si cambia después, cámbiela en todas.
-- El dibujo va en la esquina inferior derecha. Pruebe con el **título más largo** del curso: no deben tocarse.
-- Conserve `@media screen` y `html:not(.reveal-print)`: gracias a eso la portada se imprime en blanco con letras oscuras.
-- Va como `<svg>` dentro de la lección y no como imagen, porque las imágenes se amplían con un clic.
+Parta de [../assets/portada.svg](../assets/portada.svg):
+
+- `viewBox="0 0 1280 640"`. Cubre toda la portada y se ajusta desde la esquina inferior derecha; lo que sobra se corta arriba o a
+  la izquierda.
+- **Fondo oscuro** en todo el ancho: el título es blanco y la insignia, casi blanca.
+- **Dibujo abajo a la derecha**, en tonos claros, dentro de x ≥ 750, y ≥ 330. Pruebe con el **título más largo** de la
+  unidad: no deben tocarse.
+- Las reglas de los dibujos de la sección 1: escrito a mano, con comentarios, sin scripts ni enlaces. Puede llevar animación
+  suave con CSS, que se detenga con `prefers-reduced-motion`.
+- Al imprimir no sale: la portada va en blanco con letras oscuras. No hay que hacer nada.
+
+Acuérdela con el profesor en la primera lección y anótela en `plan.md`, si lo hay. Mírela con
+`medir_diapositivas.py LECCION --ver title-slide salida.png`.
 
 ## 3. Scripts y GeoGebra
 

@@ -40,7 +40,7 @@ Lea lo que corresponda a la tarea **antes** de editar:
 |---|---|
 | Cualquier cambio en el HTML de una lección | [references/formato.md](references/formato.md): código de cada elemento, fórmulas, listas, tamaño |
 | Escribir o rehacer contenido; talleres, desafíos, tiempos | [references/redaccion.md](references/redaccion.md) |
-| Dibujos, portada del curso, scripts, GeoGebra, interactivos | [references/dibujos-interactivos.md](references/dibujos-interactivos.md) |
+| Dibujos, portada de la unidad (`portada.svg`), scripts, GeoGebra, interactivos | [references/dibujos-interactivos.md](references/dibujos-interactivos.md) |
 | Pasar una lección antigua al formato nuevo | [references/convertir.md](references/convertir.md), y también formato, redacción y dibujos |
 | Curso nuevo; agregar, quitar, unir o renumerar lecciones; guías y evaluaciones | [references/modulos.md](references/modulos.md) |
 | Pruebas, Git, registro de tiempos, paquete para otra persona | [references/repositorio.md](references/repositorio.md) |

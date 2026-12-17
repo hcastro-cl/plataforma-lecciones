@@ -12,7 +12,7 @@ El menú sale de las carpetas, no de una lista:
 
 ```text
 data/<Facultad>/<Modulo>/
-  UnidadI/  UnidadII/ …     claseNNN.html, recursos/, interactivos/
+  UnidadI/  UnidadII/ …     claseNNN.html, portada.svg, recursos/, interactivos/
   guias/UnidadI/            solo profesores
   talleres/UnidadI/         solo profesores
   evaluaciones/
@@ -29,7 +29,7 @@ Acuerde primero con el profesor y con el responsable de la Plataforma:
 1. **Programa y lista de lecciones:** contenidos mínimos, número y título de cada una, y una de ejercitación por unidad.
 2. **Duración:** la habitual de las clases del curso, hasta 120 minutos. Es solo un punto de partida: se pregunta otra vez en cada
    lección (SKILL.md, sección 2).
-3. **Formato:** el nuevo (`instmat`), con una **portada propia** del curso (dibujos-interactivos.md, sección 2). El nombre
+3. **Formato:** el nuevo (`instmat`), con su propio `portada.svg` en cada unidad (dibujos-interactivos.md, sección 2). El nombre
    del curso aparece solo en ella.
 4. **Quién lo verá:** facultad, carreras y clave del módulo.
 
@@ -115,7 +115,7 @@ Trae `plan.md`, una lección de ejemplo (`clase101`), una en blanco (`clase102`)
 
 1. Complete `plan.md` antes de escribir lecciones: programa, lista, duración de cada una, notación y portada.
 2. Haga primero la portada y una lección completa, y pida que las revisen.
-3. Para otra lección, copie la lección en blanco con la portada del curso, cámbiele el número y todos los `id`, y anótela en
+3. Para otra lección, copie la lección en blanco, cámbiele el número y todos los `id`, y anótela en
    `plan.md`. Otra unidad es una carpeta `UnidadII/` junto a `UnidadI/`.
 4. La insignia de la portada muestra un nombre provisorio; el verdadero lo pone la Plataforma.
 

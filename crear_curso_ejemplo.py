@@ -84,13 +84,11 @@ def armar(o, destino):
     unidad = destino / "UnidadI"
     (unidad / "recursos").mkdir(parents=True)
     ejemplo = (SKILL / "assets/clase999.html").read_text(encoding="utf-8")
-    portada = re.search(r"  <!-- Portada\..*?</section>\n", ejemplo, re.S).group(0)
     (unidad / "clase101.html").write_text(cabecera + ejemplo.replace("999", "101"), encoding="utf-8")
     blanco = (SKILL / "assets/clase-en-blanco.html").read_text(encoding="utf-8")
-    propia = re.sub(r'(<h1 class="title">).*?(</h1>\s*<p class="lesson-style">).*?(</p>)',
-                    r"\1Título de la lección\2Qué podrá hacer el estudiante al terminar.\3", portada, flags=re.S)
-    blanco = re.sub(r"  <!-- Copie aquí.*?</section>\n", lambda _: propia, blanco, count=1, flags=re.S).replace("NNN", "102")
+    blanco = blanco.replace("NNN", "102")
     (unidad / "clase102.html").write_text(cabecera + blanco, encoding="utf-8")
+    shutil.copyfile(SKILL / "assets/portada.svg", unidad / "portada.svg")
     for dibujo in re.findall(r'"recursos/([^"]+)"', ejemplo):
         shutil.copyfile(SKILL / "assets/recursos" / dibujo, unidad / "recursos" / dibujo)
 

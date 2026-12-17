@@ -13,7 +13,7 @@ Complete lo que está entre corchetes. El asistente de IA lee este archivo antes
 
 ## Portada
 
-Un mismo diseño para todas las lecciones del curso, relacionado con sus contenidos.
+Es el archivo `portada.svg` de cada unidad: un mismo fondo para todas sus lecciones, relacionado con los contenidos.
 
 - **Colores:** [dos colores oscuros para el fondo y uno claro para el dibujo]
 - **Dibujo:** [qué muestra]

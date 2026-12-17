@@ -46,6 +46,10 @@
         logo.replaceChildren(element('img', {
             src: ASSETS + 'images/logoINSTMAT-color.png', style: `width: ${width};`, alt: 'Logo Instituto de Matemáticas',
         }));
+        // Fondo propio de la unidad: portada.svg, junto a las lecciones. Si no existe, queda el general, de la hoja de estilos.
+        const background = new Image();
+        background.onload = () => cover.style.setProperty('--portada', `url("${background.src}") right bottom / cover no-repeat #193958`);
+        background.src = new URL('portada.svg', window.location.href).href;
         const title = cover.querySelector('h1.title');
         if (title) document.title = title.textContent.trim();
     }

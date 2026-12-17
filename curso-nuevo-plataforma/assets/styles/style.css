@@ -837,11 +837,8 @@ body.instmat-interactivo {
     min-height: 560px;
     padding: 95px 80px;
     color: #e0edf7;
-    background:
-        url("resources/portada.svg") right bottom / 38% auto no-repeat,
-        radial-gradient(circle at 90% 15%, rgba(86, 207, 190, 0.25), transparent 30%),
-        radial-gradient(circle at 80% 90%, rgba(116, 153, 241, 0.25), transparent 34%),
-        linear-gradient(135deg, #123558, #244d76);
+    /* --portada: el portada.svg de la unidad, si tiene (lo pone el servidor, lesson-render.php). Si no, uno general. */
+    background: var(--portada, url("resources/portada.svg") right bottom / cover no-repeat #22303f);
     border: 0;
     text-align: left;
 }

@@ -65,8 +65,8 @@ Se agrega:
 - **Frases de entrada, soluciones** de todos los ejercicios y el **desafío** (redaccion.md).
 - **Un taller después de cada tema**, y los **tiempos**. Una lección antigua puede traer más de lo que cabe en la clase: avise si
   queda justa.
-- **Portada:** si es la primera lección del curso que se convierte, diséñela (dibujos-interactivos.md, sección 2); si no, copie
-  la de las ya convertidas.
+- **Portada:** si la unidad no tiene `portada.svg`, créelo (dibujos-interactivos.md, sección 2). Si lo tiene, la lección lo usa
+  sola.
 - **El registro** de los tiempos en `lesson-audience.json` (repositorio.md, sección 2). Sin él, los estudiantes los ven.
 
 ## 4. Solo formato

@@ -13,7 +13,7 @@ práctica · 8. Fórmulas · 9. Listas y tablas · 10. Que todo quepa · 11. Est
 - UTF-8, sin formateo automático al guardar.
 
 En el formato nuevo, toda diapositiva lleva la clase `instmat` (en lecciones o paquetes anteriores al 17 dic 2026 puede decir
-`mate-verano`, que ya no funciona: reemplácela en todo el archivo, también en el `<style>` de la portada):
+`mate-verano`, que ya no funciona: reemplácela en todo el archivo):
 
 ```html
 <section id="title-slide" class="instmat">…</section>                            <!-- portada -->
@@ -25,7 +25,7 @@ En el formato nuevo, toda diapositiva lleva la clase `instmat` (en lecciones o p
 ```
 
 En la portada, la insignia con el nombre del curso y el logo los pone el servidor: en el archivo van el `<h1>`, el párrafo
-`lesson-style` y, si el curso tiene portada propia, sus colores y su dibujo (dibujos-interactivos.md, sección 2).
+`lesson-style`, nada más. El fondo es `portada.svg`, en la carpeta de la unidad (dibujos-interactivos.md, sección 2).
 
 En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copie el patrón de las lecciones vecinas.
 
@@ -35,7 +35,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copi
 - `<script>` **sí se puede usar**, por ejemplo para GeoGebra, pero el servidor **elimina todo script que no contenga la
   palabra `GGBApplet`** (dibujos-interactivos.md, sección 3). Excepción: el paquete de la Unidad II de VeranoI no admite
   scripts, porque su importador los rechaza.
-- `<style>` solo para la portada del curso. Para lo demás, las clases que ya existen o el atributo `style="…"`.
+- Evite `<style>`: use las clases que ya existen o el atributo `style="…"`.
 - **(Todos los cursos)** Recursos de internet o de otro curso en imágenes e `iframe`. Un archivo de otro curso da error a
   quien no tiene ese módulo. Use rutas relativas dentro de la unidad: `recursos/dibujo.svg`, sin `..` ni `/` inicial.
 

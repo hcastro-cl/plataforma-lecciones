@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <title>Fondo de la portada de la unidad</title>
+  <!-- Es el fondo de la portada de todas las lecciones de esta carpeta. El título, el nombre del curso y el logo van encima, a la
+       izquierda, en letras claras: el fondo debe ser oscuro y el dibujo, ir abajo a la derecha. Se ajusta desde esa esquina. -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b1f4f"/>
+      <stop offset="1" stop-color="#7a3b69"/>
+    </linearGradient>
+    <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="1126" cy="115" r="400">
+      <stop offset="0" stop-color="#ffcd78" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffcd78" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#fondo)"/>
+  <rect width="1280" height="640" fill="url(#luz)"/>
+
+  <!-- Barras de datos y la línea de su promedio -->
+  <g transform="translate(750 335)">
+    <g fill="#ffd79a" fill-opacity="0.35" stroke="#ffe9c9" stroke-width="3">
+      <rect x="40" y="130" width="60" height="100" rx="6"/>
+      <rect x="125" y="80" width="60" height="150" rx="6"/>
+      <rect x="210" y="155" width="60" height="75" rx="6"/>
+      <rect x="295" y="50" width="60" height="180" rx="6"/>
+      <rect x="380" y="105" width="60" height="125" rx="6"/>
+    </g>
+    <line x1="20" y1="230" x2="460" y2="230" stroke="#ffe9c9" stroke-width="3"/>
+    <line x1="20" y1="104" x2="460" y2="104" stroke="#ffffff" stroke-width="4" stroke-dasharray="12 9"/>
+  </g>
+</svg>
