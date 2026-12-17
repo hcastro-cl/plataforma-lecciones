@@ -1,6 +1,6 @@
 # Formato de una lección
 
-Las secciones marcadas **(todos los cursos)** valen en cualquier lección; las demás, en el formato nuevo (`mate-verano`).
+Las secciones marcadas **(todos los cursos)** valen en cualquier lección; las demás, en el formato nuevo (`instmat`).
 
 Contenido: 1. Estructura · 2. Lo que no se admite · 3. Bloques · 4. Soluciones · 5. Tiempos · 6. Talleres · 7. Desafío y
 práctica · 8. Fórmulas · 9. Listas y tablas · 10. Que todo quepa · 11. Estilos · 12. Impresión
@@ -12,12 +12,13 @@ práctica · 8. Fórmulas · 9. Listas y tablas · 10. Que todo quepa · 11. Est
 - El nombre de la lección en el menú sale de `<h1 class="title">`.
 - UTF-8, sin formateo automático al guardar.
 
-En el formato nuevo, toda diapositiva lleva la clase `mate-verano`:
+En el formato nuevo, toda diapositiva lleva la clase `instmat` (en lecciones o paquetes anteriores al 17 dic 2026 puede decir
+`mate-verano`, que ya no funciona: reemplácela en todo el archivo, también en el `<style>` de la portada):
 
 ```html
-<section id="title-slide" class="mate-verano">…</section>                            <!-- portada -->
-<section id="contenidos" class="mate-verano title-slide slide level1">…</section>    <!-- contenidos y tiempos -->
-<section id="seccion-1" class="mate-verano slide level3 frame">                      <!-- las demás -->
+<section id="title-slide" class="instmat">…</section>                            <!-- portada -->
+<section id="contenidos" class="instmat title-slide slide level1">…</section>    <!-- contenidos y tiempos -->
+<section id="seccion-1" class="instmat slide level3 frame">                      <!-- las demás -->
   <h3 style="text-align: center;">Término general</h3>
   …
 </section>
@@ -26,7 +27,7 @@ En el formato nuevo, toda diapositiva lleva la clase `mate-verano`:
 En la portada, la insignia con el nombre del curso y el logo los pone el servidor: en el archivo van el `<h1>`, el párrafo
 `lesson-style` y, si el curso tiene portada propia, sus colores y su dibujo (dibujos-interactivos.md, sección 2).
 
-En los otros cursos la clase suele ser `slide level3 frame`, sin `mate-verano`. Copie el patrón de las lecciones vecinas.
+En los otros cursos la clase suele ser `slide level3 frame`, sin `instmat`. Copie el patrón de las lecciones vecinas.
 
 ## 2. Lo que no se admite
 
@@ -74,7 +75,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `mate-verano`. 
 `-solucion`. Repite el enunciado y lleva la solución en su bloque. Ese `id` **sí** se registra (repositorio.md).
 
 ```html
-<section id="desafio-ahorro-solucion" class="mate-verano slide level3 frame solo-docente">
+<section id="desafio-ahorro-solucion" class="instmat slide level3 frame solo-docente">
   <h3 style="text-align: center;">Cierre: un desafío (solución)</h3>
   <div class="challenge">
     <p>(enunciado completo)</p>
@@ -109,7 +110,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `mate-verano`. 
 ## 6. Talleres
 
 ```html
-<section id="taller-210-1" class="mate-verano slide level3 frame">
+<section id="taller-210-1" class="instmat slide level3 frame">
   <h3 style="text-align: center;">Taller 1: términos y sumas</h3>
   <details id="tiempo-taller-210-1" class="docente-plegable docente-esquina">
     <summary>Tiempo sugerido</summary>
@@ -138,7 +139,7 @@ querer ninguno. Cada uno lleva su tiempo y **una sola** solución.
 Solo si no cabe, quítela de ahí y póngala en la siguiente. Fuera del bloque plegable, esa diapositiva lleva solo el título:
 
 ```html
-<section id="respuestas-taller-210-1" class="mate-verano slide level3 frame solo-docente">
+<section id="respuestas-taller-210-1" class="instmat slide level3 frame solo-docente">
   <h3 style="text-align: center;">Respuestas del Taller 1</h3>
   <details class="solution"><summary>Solución</summary>…</details>
 </section>

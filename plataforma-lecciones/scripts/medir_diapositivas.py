@@ -51,7 +51,7 @@ const pausa = ms => new Promise(r => setTimeout(r, ms));
     const laminas = document.querySelector('.slides');
     if (!laminas) throw new Error('falta <div class="slides">');
     document.getElementById('reveal-container').replaceChildren(laminas);
-    const portada = document.querySelector('#title-slide.mate-verano');   // la arma el servidor: insignia, título y logo
+    const portada = document.querySelector('#title-slide.instmat');   // la arma el servidor: insignia, título y logo
     if (portada) {
       portada.querySelectorAll('p.subtitle, p.lesson-style').forEach(n => n.remove());
       portada.insertAdjacentHTML('afterbegin', '<p class="cover-badge">Nombre del curso - Programa</p>');

@@ -719,9 +719,9 @@ body.image-zoom-open {
 }
 
 /* =========================================================
-   EXPLORADORES DE MATEMÁTICAS DE VERANO
+   INTERACTIVOS DEL ESTILO INSTMAT
    ========================================================= */
-body.mate-verano-interactivo {
+body.instmat-interactivo {
     margin: 0;
     padding: 12px;
     color: #203047;
@@ -729,35 +729,35 @@ body.mate-verano-interactivo {
     font: 18px system-ui, sans-serif;
 }
 
-.mate-verano-interactivo .controles {
+.instmat-interactivo .controles {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 18px;
     align-items: center;
 }
 
-.mate-verano-interactivo label {
+.instmat-interactivo label {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
-.mate-verano-interactivo input,
-.mate-verano-interactivo select {
+.instmat-interactivo input,
+.instmat-interactivo select {
     accent-color: #087f75;
 }
 
-.mate-verano-interactivo input[type="range"] {
+.instmat-interactivo input[type="range"] {
     width: 120px;
 }
 
-.mate-verano-interactivo input:focus-visible,
-.mate-verano-interactivo select:focus-visible {
+.instmat-interactivo input:focus-visible,
+.instmat-interactivo select:focus-visible {
     outline: 3px solid #6146ab;
     outline-offset: 3px;
 }
 
-.mate-verano-interactivo select {
+.instmat-interactivo select {
     padding: 0.25em 0.4em;
     color: inherit;
     background: #fff;
@@ -766,13 +766,13 @@ body.mate-verano-interactivo {
     font: inherit;
 }
 
-.mate-verano-interactivo svg {
+.instmat-interactivo svg {
     display: block;
     width: 100%;
     max-height: 155px;
 }
 
-.mate-verano-interactivo output {
+.instmat-interactivo output {
     display: block;
     margin-top: 6px;
     padding: 0.45em 0.65em;
@@ -783,15 +783,15 @@ body.mate-verano-interactivo {
 }
 
 @media print {
-    .mate-verano-interactivo .controles {
+    .instmat-interactivo .controles {
         display: none;
     }
 }
 
 /* =========================================================
-   PRESENTACIONES DE MATEMÁTICAS DE VERANO
+   ESTILO INSTMAT DE LAS LECCIONES (se usa en cualquier curso)
    ========================================================= */
-.reveal .slides section.mate-verano {
+.reveal .slides section.instmat {
     box-sizing: border-box;
     padding: 32px 48px;
     color: #203047;
@@ -803,8 +803,8 @@ body.mate-verano-interactivo {
     box-shadow: 0 12px 32px rgba(27, 55, 87, 0.08);
 }
 
-.reveal .slides section.mate-verano h2,
-.reveal .slides section.mate-verano h3 {
+.reveal .slides section.instmat h2,
+.reveal .slides section.instmat h3 {
     color: #193958;
     font-weight: 700;
     text-align: left !important;
@@ -812,28 +812,28 @@ body.mate-verano-interactivo {
     letter-spacing: -0.02em;
 }
 
-.reveal .slides section.mate-verano h2 {
+.reveal .slides section.instmat h2 {
     font-size: 1.45em;
     margin: 0 0 0.8em;
 }
 
-.reveal .slides section.mate-verano h3 {
+.reveal .slides section.instmat h3 {
     font-size: 1.18em;
     margin: 0 0 0.85em;
     padding-left: 18px;
     border-left: 6px solid #12a19a;
 }
 
-.reveal .slides section.mate-verano p,
-.reveal .slides section.mate-verano li {
+.reveal .slides section.instmat p,
+.reveal .slides section.instmat li {
     line-height: 1.4;
 }
 
-.reveal .slides section.mate-verano p {
+.reveal .slides section.instmat p {
     margin: 0.65em 0;
 }
 
-.reveal .slides section.mate-verano#title-slide {
+.reveal .slides section.instmat#title-slide {
     min-height: 560px;
     padding: 95px 80px;
     color: #e0edf7;
@@ -847,7 +847,7 @@ body.mate-verano-interactivo {
 }
 
 /* Insignia de la portada: «módulo - programa». El texto lo pone el servidor desde carreras.json (lesson-render.php). */
-.reveal .slides section.mate-verano#title-slide .cover-badge {
+.reveal .slides section.instmat#title-slide .cover-badge {
     display: inline-block;
     max-width: 100%;
     margin: 0;
@@ -864,7 +864,7 @@ body.mate-verano-interactivo {
     text-transform: uppercase;
 }
 
-.reveal .slides section.mate-verano#title-slide h1 {
+.reveal .slides section.instmat#title-slide h1 {
     max-width: 950px;
     margin: 0.65em 0 0.3em;
     color: #fff;
@@ -875,7 +875,7 @@ body.mate-verano-interactivo {
     letter-spacing: -0.03em;
 }
 
-.reveal .slides section.mate-verano#title-slide .main-logo {
+.reveal .slides section.instmat#title-slide .main-logo {
     display: inline-flex;
     width: 30%;
     max-width: 260px;
@@ -884,20 +884,20 @@ body.mate-verano-interactivo {
     border-radius: 10px;
 }
 
-.reveal .slides section.mate-verano#title-slide .main-logo img {
+.reveal .slides section.instmat#title-slide .main-logo img {
     width: 100% !important;
     height: auto;
     margin: 0;
 }
 
-.reveal .slides section.mate-verano#contenidos > ul {
+.reveal .slides section.instmat#contenidos > ul {
     display: block;
     padding: 0;
     margin: 0;
     list-style: none;
 }
 
-.reveal .slides section.mate-verano#contenidos > ul > li {
+.reveal .slides section.instmat#contenidos > ul > li {
     margin: 0.45em 0;
     padding: 0.55em 0.8em;
     background: #edf5fa;
@@ -905,7 +905,7 @@ body.mate-verano-interactivo {
     border-radius: 4px 12px 12px 4px;
 }
 
-.reveal .slides section.mate-verano :is(.example, .examples, .exercise, .exercises, .definition, .theorem, .proposition, .corollary, .remark, .solution, .block, .fact, .facts, .proof, .challenge, .taller) {
+.reveal .slides section.instmat :is(.example, .examples, .exercise, .exercises, .definition, .theorem, .proposition, .corollary, .remark, .solution, .block, .fact, .facts, .proof, .challenge, .taller) {
     box-sizing: border-box;
     display: block;
     width: 100%;
@@ -919,8 +919,8 @@ body.mate-verano-interactivo {
     contain: none;
 }
 
-.reveal .slides section.mate-verano :is(.example, .examples, .exercise, .exercises, .definition, .theorem, .proposition, .corollary, .remark, .solution, .block, .fact, .facts, .proof, .challenge, .taller)::before,
-.reveal .slides section.mate-verano details.solution > summary {
+.reveal .slides section.instmat :is(.example, .examples, .exercise, .exercises, .definition, .theorem, .proposition, .corollary, .remark, .solution, .block, .fact, .facts, .proof, .challenge, .taller)::before,
+.reveal .slides section.instmat details.solution > summary {
     position: static;
     /* En su propia linea: reveal.js deja las listas como inline-block y la etiqueta quedaba al lado. */
     display: table;
@@ -930,39 +930,39 @@ body.mate-verano-interactivo {
     line-height: 1.25;
 }
 
-.reveal .slides section.mate-verano :is(.example, .examples, .exercise, .exercises, .definition, .theorem, .proposition, .corollary, .remark, .solution, .block, .fact, .facts, .proof, .challenge, .taller) p {
+.reveal .slides section.instmat :is(.example, .examples, .exercise, .exercises, .definition, .theorem, .proposition, .corollary, .remark, .solution, .block, .fact, .facts, .proof, .challenge, .taller) p {
     margin: 0.4em 0;
 }
 
-.reveal .slides section.mate-verano :is(.exercise, .exercises) {
+.reveal .slides section.instmat :is(.exercise, .exercises) {
     background: #f3f8fc;
     border-left-color: #315d85;
 }
 
-.reveal .slides section.mate-verano :is(.exercise, .exercises) li {
+.reveal .slides section.instmat :is(.exercise, .exercises) li {
     margin-bottom: 0.25em;
 }
 
-.reveal .slides section.mate-verano .challenge {
+.reveal .slides section.instmat .challenge {
     background: #f7f5ff;
     border-left-color: #6751b8;
 }
 
-.reveal .slides section.mate-verano .challenge::before {
+.reveal .slides section.instmat .challenge::before {
     background: #59429f;
 }
 
-.reveal .slides section.mate-verano .solution {
+.reveal .slides section.instmat .solution {
     background: #f0faf7;
     border-left-color: #168371;
 }
 
-.reveal .slides section.mate-verano .solution::before,
-.reveal .slides section.mate-verano details.solution > summary {
+.reveal .slides section.instmat .solution::before,
+.reveal .slides section.instmat details.solution > summary {
     background: #096f60;
 }
 
-.reveal .slides section.mate-verano iframe {
+.reveal .slides section.instmat iframe {
     background: #fff;
 }
 
@@ -996,7 +996,7 @@ body.mate-verano-interactivo {
 }
 
 /* El tiempo de un taller va en la esquina superior derecha: al abrirlo no empuja los ejercicios fuera de la diapositiva. */
-.reveal .slides section.mate-verano details.docente-esquina {
+.reveal .slides section.instmat details.docente-esquina {
     position: absolute;
     top: 12px;
     right: 24px;
@@ -1005,7 +1005,7 @@ body.mate-verano-interactivo {
     text-align: right;
 }
 
-.reveal .slides section.mate-verano details.docente-esquina p {
+.reveal .slides section.instmat details.docente-esquina p {
     padding: 0.4em 0.8em;
     background: #fff;
     border: 1px solid #d7e4ee;
@@ -1016,7 +1016,7 @@ body.mate-verano-interactivo {
 /* Resguardo: si al abrir soluciones una diapositiva pasara de la altura de la pantalla (960), se puede desplazar y nada
    queda cortado. Las lecciones se escriben para que todo quepa sin desplazar; no se aplica a la vista de impresión. */
 @media screen {
-    html:not(.reveal-print) .reveal .slides section.mate-verano:not(#title-slide) {
+    html:not(.reveal-print) .reveal .slides section.instmat:not(#title-slide) {
         max-height: 960px;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -1072,41 +1072,41 @@ html.reveal-print .reveal .slides details.docente-plegable {
 /* Impresión (vista ?print-pdf y papel): la diapositiva va sin su marco. reveal.css le quita el relleno al imprimir, así
    que un borde o un fondo quedarían pegados al contenido; cada bloque (definición, ejemplo, taller…) ya tiene el suyo.
    La portada va en blanco con letras oscuras, igual en la vista de impresión que en el papel. */
-html.reveal-print .reveal .slides section.mate-verano,
-html.reveal-print .reveal .slides section.mate-verano#title-slide {
+html.reveal-print .reveal .slides section.instmat,
+html.reveal-print .reveal .slides section.instmat#title-slide {
     background: none;
     border: 0;
     border-radius: 0;
     box-shadow: none;
 }
 
-html.reveal-print .reveal .slides section.mate-verano#title-slide,
-html.reveal-print .reveal .slides section.mate-verano#title-slide h1,
-html.reveal-print .reveal .slides section.mate-verano#title-slide .cover-badge {
+html.reveal-print .reveal .slides section.instmat#title-slide,
+html.reveal-print .reveal .slides section.instmat#title-slide h1,
+html.reveal-print .reveal .slides section.instmat#title-slide .cover-badge {
     color: #193958;
 }
 
-html.reveal-print .reveal .slides section.mate-verano#title-slide .cover-badge {
+html.reveal-print .reveal .slides section.instmat#title-slide .cover-badge {
     background: transparent;
     border-color: #9aafbf;
 }
 
 @media print {
-    html body .reveal .slides section.mate-verano,
-    html body .reveal .slides section.mate-verano#title-slide {
+    html body .reveal .slides section.instmat,
+    html body .reveal .slides section.instmat#title-slide {
         background: none;
         border: 0;
         border-radius: 0;
         box-shadow: none;
     }
 
-    .reveal .slides section.mate-verano#title-slide,
-    .reveal .slides section.mate-verano#title-slide h1,
-    .reveal .slides section.mate-verano#title-slide .cover-badge {
+    .reveal .slides section.instmat#title-slide,
+    .reveal .slides section.instmat#title-slide h1,
+    .reveal .slides section.instmat#title-slide .cover-badge {
         color: #193958;
     }
 
-    .reveal .slides section.mate-verano#title-slide .cover-badge {
+    .reveal .slides section.instmat#title-slide .cover-badge {
         background: transparent;
         border-color: #9aafbf;
     }

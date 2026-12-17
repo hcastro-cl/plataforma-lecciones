@@ -29,7 +29,7 @@ Acuerde primero con el profesor y con el responsable de la Plataforma:
 1. **Programa y lista de lecciones:** contenidos mínimos, número y título de cada una, y una de ejercitación por unidad.
 2. **Duración:** la habitual de las clases del curso, hasta 120 minutos. Es solo un punto de partida: se pregunta otra vez en cada
    lección (SKILL.md, sección 2).
-3. **Formato:** el nuevo (`mate-verano`), con una **portada propia** del curso (dibujos-interactivos.md, sección 2). El nombre
+3. **Formato:** el nuevo (`instmat`), con una **portada propia** del curso (dibujos-interactivos.md, sección 2). El nombre
    del curso aparece solo en ella.
 4. **Quién lo verá:** facultad, carreras y clave del módulo.
 

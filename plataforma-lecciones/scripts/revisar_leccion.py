@@ -5,7 +5,7 @@ Uso:
   python3 revisar_leccion.py [--minutos N] data/InstMat/VeranoI/UnidadI/clase104.html [más archivos o carpetas]
 
 ERROR: hay que corregirlo. AVISO: conviene mirarlo; puede ser intencional.
-Las lecciones cuya portada lleva la clase «mate-verano» se revisan con las reglas completas de ese formato; las demás,
+Las lecciones cuya portada lleva la clase «instmat» se revisan con las reglas completas de ese formato; las demás,
 solo con las comunes a todos los cursos. No mide si las diapositivas caben (medir_diapositivas.py) ni revisa la
 matemática. --minutos N es la duración planeada de la clase (máximo recomendado: 120); sin ella, solo comprueba que los
 tiempos sumen el total que dice la propia lección. Devuelve 1 si hay algún ERROR.
@@ -16,6 +16,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+ANTIGUA = "mate-verano"   # nombre del estilo hasta el 17 dic 2026
 MAXIMO = 120   # minutos de una clase
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 PROHIBIDAS = {"link", "meta", "form", "object", "embed", "base", "frame", "frameset", "applet"}
@@ -114,7 +115,12 @@ def revisar(ruta, minutos=None):
     arbol.close()
     nodos = list(arbol.raiz.todos())
     portada = next((n for n in nodos if n.id == "title-slide"), None)
-    nuevo = bool(portada and "mate-verano" in portada.clases)
+    antiguas = [n for n in nodos if n.clases & {ANTIGUA, ANTIGUA + "-interactivo"}]
+    if antiguas:
+        error(antiguas[0].linea, f"la clase «{ANTIGUA}» ahora se llama «instmat»: reemplácela en todo el archivo ({len(antiguas)} diapositivas), también en el <style>")
+        for n in antiguas:   # se revisa el resto como si ya estuviera cambiada
+            n.clases = {c.replace(ANTIGUA, "instmat") for c in n.clases}
+    nuevo = bool(portada and "instmat" in portada.clases)
 
     # ---- comunes a todos los cursos ----
     for linea, texto in arbol.problemas:
@@ -191,7 +197,7 @@ def revisar(ruta, minutos=None):
     if not nuevo:
         return "otro", errores, avisos
 
-    # ---- formato nuevo (mate-verano) ----
+    # ---- formato nuevo (instmat) ----
     for n in nodos:
         if n.tag in PROHIBIDAS:
             error(n.linea, f"no se admite <{n.tag}> en una lección")
@@ -213,8 +219,8 @@ def revisar(ruta, minutos=None):
     for s in secciones:
         if not s.id:
             error(s.linea, "hay una diapositiva sin id")
-        if "mate-verano" not in s.clases:
-            error(s.linea, f"a la diapositiva «{s.id}» le falta la clase mate-verano")
+        if "instmat" not in s.clases:
+            error(s.linea, f"a la diapositiva «{s.id}» le falta la clase instmat")
 
     numero = re.search(r"\d+", ruta.stem)
     talleres = 0
@@ -295,7 +301,7 @@ def revisar(ruta, minutos=None):
             aviso(i, "hay un $ sin \\: abre una fórmula; el signo peso se escribe \\$ y las fórmulas, \\( … \\)")
         if re.search(r"\\in\s*(\\left)?\([^(),{}]*,[^(),{}]*\)|\\left\([^)]*,[^)]*\\right\]|\\left\[[^\]]*,[^\]]*\\right\)", linea):
             aviso(i, "¿intervalo con paréntesis? En este formato un extremo excluido lleva el corchete hacia afuera")
-    return "mate-verano", errores, avisos
+    return "instmat", errores, avisos
 
 
 def revisar_svg(archivo, linea, error):

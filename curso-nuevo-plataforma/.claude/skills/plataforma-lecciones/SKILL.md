@@ -25,7 +25,7 @@ que permiten verla sin servidor: consérvelas, póngalas en cada lección nueva 
 
 Después mire el **formato** de la lección:
 
-- **Formato nuevo:** la portada es `<section id="title-slide" class="mate-verano">`. Valen todas las reglas de esta skill.
+- **Formato nuevo:** la portada es `<section id="title-slide" class="instmat">`. Valen todas las reglas de esta skill.
   Es el punto de partida de los cursos nuevos.
 - **Otro formato** (la mayoría de los cursos): valen las reglas marcadas «todos los cursos» en las referencias. En lo
   demás, siga a las lecciones vecinas del mismo curso. No la convierta al formato nuevo sin que se lo pidan;

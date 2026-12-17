@@ -29,7 +29,7 @@
         return node;
     }
 
-    // Portada del estilo de VeranoI, como en app/lib/lesson-render.php: insignia, el <h1> de la lección y el logo.
+    // Portada del estilo instmat, como en app/lib/lesson-render.php: insignia, el <h1> de la lección y el logo.
     function buildCover(slides) {
         const cover = slides.querySelector('#title-slide');
         if (!cover) return;
