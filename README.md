@@ -3,14 +3,18 @@
 Una **skill**: instrucciones para que un asistente de IA ayude a crear, editar y revisar lecciones y cursos de la Plataforma
 del Instituto de Matemáticas. Y un **paquete de ejemplo** para empezar un curso nuevo. No hace falta saber programar.
 
-## Descargar
+## Qué hay
 
-En [Releases](../../releases/latest):
-
-| Archivo | Para quién |
+| Carpeta | Para quién |
 |---|---|
-| `curso-nuevo-plataforma.zip` | Quien va a escribir un **curso nuevo**. Trae la skill, una lección completa, una en blanco y un plan para completar. Se abre con doble clic, sin servidor: empiece por `LEEME.txt`. |
-| `plataforma-lecciones.skill` | Quien ya trabaja con las lecciones de la Plataforma y solo necesita la skill. |
+| [`curso-nuevo-plataforma/`](curso-nuevo-plataforma) | Quien va a escribir un **curso nuevo**. Trae la skill, una lección completa, una en blanco y un plan para completar. Se abre con doble clic, sin servidor: empiece por [`LEEME.txt`](curso-nuevo-plataforma/LEEME.txt). |
+| [`plataforma-lecciones/`](plataforma-lecciones) | Quien ya trabaja con las lecciones de la Plataforma y solo necesita la skill. |
+
+**Para obtenerlas,** clone el repositorio, o descargue solo la que necesita desde la página de
+[Releases](../../releases/latest). Ahí están comprimidas, como `curso-nuevo-plataforma.zip` y `plataforma-lecciones.skill`;
+esos dos archivos no están en el repositorio.
+
+Para escribir un curso, copie `curso-nuevo-plataforma/` a otra carpeta y trabaje en la copia.
 
 ## Instalar la skill
 
@@ -18,7 +22,7 @@ El paquete de ejemplo ya la trae instalada: basta abrir su carpeta en Claude Cod
 
 - **Claude Code** (terminal o VS Code): copie la carpeta `plataforma-lecciones` dentro de `.claude/skills/` de su carpeta
   personal (en Windows, `C:\Users\SuNombre\.claude\skills\`). Abra una conversación nueva.
-- **Aplicación de Claude o claude.ai:** suba `plataforma-lecciones.skill` en la sección de skills de la configuración, si su
+- **Aplicación de Claude o claude.ai:** suba `plataforma-lecciones.skill` (de Releases) en la sección de skills de la configuración, si su
   cuenta lo permite.
 - **Otro asistente** que pueda leer archivos: deje la carpeta a su alcance y empiece con «Lee completo
   plataforma-lecciones/SKILL.md y síguelo».
@@ -66,4 +70,5 @@ crear_curso_ejemplo.py     arma el paquete
   ```
 
 - El `.skill` es la carpeta `plataforma-lecciones` comprimida en formato zip.
-- Los archivos `.zip` y `.skill` van en un *release*, no en el repositorio.
+- `crear_curso_ejemplo.py` deja también un `.zip` del paquete junto a su carpeta. Git lo ignora, igual que el `.skill`: los dos
+  se publican en un *release*.
