@@ -59,6 +59,9 @@ def armar(o, destino):
         offline_package.create(Path(temporal) / "base", ["clase210"])
         shutil.copytree(Path(temporal) / "base/assets", destino / "assets")
 
+    shutil.copyfile(AQUI / "licencias/reveal-LICENSE.txt", destino / "assets/reveal/LICENSE")
+    shutil.copyfile(SKILL / "LICENCIA.md", destino / "LICENCIA.md")
+
     cargador = destino / "assets/offline.js"
     texto = cargador.read_text(encoding="utf-8")
     insignia = json.dumps(f"{o.curso} - {o.programa}", ensure_ascii=False)

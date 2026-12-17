@@ -12,6 +12,7 @@ EMPEZAR
 QUÉ HAY
   UnidadI/            lecciones (claseNNN.html); sus dibujos van en recursos/
   plan.md             el plan del curso, para completar
+  LICENCIA.md         condiciones de uso; el curso que usted escriba es suyo
   assets/             lo necesario para ver las lecciones: no lo cambie
   .claude/, CLAUDE.md, AGENTS.md     instrucciones para el asistente de IA (.claude puede no verse: está oculta)
 

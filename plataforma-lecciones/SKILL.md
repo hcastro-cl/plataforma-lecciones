@@ -1,6 +1,7 @@
 ---
 name: plataforma-lecciones
 description: Crear, editar y revisar lecciones y módulos de la Plataforma del Instituto de Matemáticas (archivos claseNNN.html con diapositivas Reveal.js en data/Facultad/Modulo/UnidadX, o un paquete sin servidor con carpetas assets/ y UnidadX/). Úsela siempre que alguien pida cambiar, escribir, acortar, unir, dividir, renumerar o revisar una clase, lección, diapositiva, taller, desafío, ejercicio, solución, tiempo de clase, dibujo SVG o interactivo de un curso (VeranoI, IntroMate, Álgebra, CalcI, MatI, MatII, MatIII, etc.), diga que una diapositiva se desborda o no cabe, o quiera agregar un curso nuevo, aunque no nombre la Plataforma. No es para la aplicación PHP, los usuarios ni el despliegue.
+license: CC BY-NC-SA 4.0 (textos) y MIT (código y plantillas). Ver LICENCIA.md
 ---
 
 # Lecciones de la Plataforma

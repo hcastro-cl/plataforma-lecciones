@@ -47,6 +47,18 @@ Abra el asistente en la carpeta de la Plataforma, o en la del paquete sin servid
 - Las lecciones de un curso traen las soluciones. Cuando escriba el suyo, no entregue su carpeta a estudiantes ni la suba a un
   sitio público. (La de este repositorio es solo una lección de muestra.)
 
+## Licencia
+
+Copyright © 2026 Hernán Castro.
+
+- **Textos y lección de muestra:** [CC BY-NC-SA 4.0](LICENSE). Se pueden usar y adaptar mencionando al autor, sin fines comerciales
+  y con la misma licencia.
+- **Código y plantillas:** [MIT](LICENSE-MIT).
+- **El curso que usted escriba** a partir de las plantillas es suyo, con la licencia que elija.
+
+Los logos del Instituto de Matemáticas y de la Universidad de Talca no están incluidos, y Reveal.js, MathJax y las fuentes
+tienen sus propias licencias. El detalle está en [LICENCIA.md](plataforma-lecciones/LICENCIA.md).
+
 ## Para quien mantiene este repositorio
 
 ```text
@@ -54,6 +66,7 @@ plataforma-lecciones/      la skill: SKILL.md, referencias, plantillas y program
 curso-nuevo-plataforma/    el paquete de ejemplo, listo para usar (lo genera el programa: no lo edite a mano)
 ejemplo/                   LEEME.txt y plan.md del paquete de ejemplo
 crear_curso_ejemplo.py     arma el paquete
+licencias/                 licencias de terceros que se copian al paquete
 ```
 
 - **Si cambia una regla de las lecciones** en la Plataforma, actualice también la skill.
