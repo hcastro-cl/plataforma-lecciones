@@ -44,7 +44,8 @@ Abra el asistente en la carpeta de la Plataforma, o en la del paquete sin servid
 ## Cuidado
 
 - El asistente se equivoca: **revise siempre la matemática y recorra las diapositivas** antes de usarlas en clase.
-- Las lecciones y el paquete traen las soluciones. No los entregue a estudiantes ni los suba a sitios públicos.
+- Las lecciones de un curso traen las soluciones. Cuando escriba el suyo, no entregue su carpeta a estudiantes ni la suba a un
+  sitio público. (La de este repositorio es solo una lección de muestra.)
 
 ## Para quien mantiene este repositorio
 
