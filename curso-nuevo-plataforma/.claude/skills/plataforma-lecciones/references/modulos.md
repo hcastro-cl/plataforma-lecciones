@@ -27,7 +27,8 @@ data/<Facultad>/<Modulo>/
 Acuerde primero con el profesor y con el responsable de la Plataforma:
 
 1. **Programa y lista de lecciones:** contenidos mínimos, número y título de cada una, y una de ejercitación por unidad.
-2. **Duración de la clase:** 60 minutos, salvo los módulos de verano, de 80. Vea el reparto en redaccion.md, sección 6.
+2. **Duración:** la habitual de las clases del curso, hasta 120 minutos. Es solo un punto de partida: se pregunta otra vez en cada
+   lección (SKILL.md, sección 2).
 3. **Formato:** el nuevo (`mate-verano`), con una **portada propia** del curso (dibujos-interactivos.md, sección 2). El nombre
    del curso aparece solo en ella.
 4. **Quién lo verá:** facultad, carreras y clave del módulo.
@@ -57,7 +58,7 @@ Después:
 
 ## 3. Lección nueva en un curso existente
 
-1. Pida número, título y lugar en el programa. Lea la anterior y la siguiente para no repetir ni adelantar contenidos.
+1. Pida número, título, **duración** y lugar en el programa. Lea la anterior y la siguiente para no repetir ni adelantar contenidos.
 2. Siga el formato del curso.
 3. Actualice `lecciones.json` y `plan.md` si existen. En VeranoI, también `lesson-audience.json` y la cantidad de lecciones
    (`VERANO_LESSONS`) en `tools/test-verano-audience.py`.
@@ -98,8 +99,10 @@ ni una pauta que no deban ver.
 ## 6. Cursos existentes
 
 - Para ver cómo se escriben lecciones en otros cursos: `Ingenieria/IntroMate`, `Alg`, `CalcI`, `FEN/MatI`, `MatII`,
-  `MatIII`. No use `EDO` ni `EDO-16` de modelo.
-- `EDO-16` y `FEN/Matematicas` no se actualizan.
+  `MatIII`. No use `EDO` ni las lecciones antiguas de `EDO-16` de modelo.
+- `EDO-16`: la `clase01` está en el formato nuevo y las demás, en el anterior. Convierta otras solo si se lo piden
+  ([convertir.md](convertir.md)).
+- `FEN/Matematicas` no se actualiza.
 - Varias lecciones antiguas guardan versiones anteriores dentro de comentarios HTML: edite la que se muestra.
 - Las de otros cursos pueden tener errores de etiquetas anteriores a su cambio. Corrija los de la diapositiva que edita e
   informe el resto.
@@ -110,7 +113,7 @@ Trae `plan.md`, una lección de ejemplo (`clase101`), una en blanco (`clase102`)
 
 **Quien escribe el curso:**
 
-1. Complete `plan.md` antes de escribir lecciones: programa, lista, duración, notación y portada.
+1. Complete `plan.md` antes de escribir lecciones: programa, lista, duración de cada una, notación y portada.
 2. Haga primero la portada y una lección completa, y pida que las revisen.
 3. Para otra lección, copie la lección en blanco con la portada del curso, cámbiele el número y todos los `id`, y anótela en
    `plan.md`. Otra unidad es una carpeta `UnidadII/` junto a `UnidadI/`.

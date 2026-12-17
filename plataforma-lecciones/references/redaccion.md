@@ -42,19 +42,23 @@ Antes de cada definición, teorema, propiedad, herramienta o tabla, **una frase 
 
 ## 6. Tiempos (formato nuevo)
 
-| | Clase de 60 (cursos regulares) | Clase de 80 (módulos de verano) |
-|---|---|---|
-| **Exposición:** inicio, motivaciones, definiciones, ejemplos, exploradores, **revisión de los talleres** y solución del desafío | 37 a 45 | 50 a 60 |
-| **Trabajo de los estudiantes:** talleres e intento del desafío | el resto | el resto |
-| Lo que suele caber | 1 o 2 temas, 1 o 2 talleres | 2 o 3 temas, 2 o 3 talleres |
+Primero, la duración que dijo la persona (SKILL.md, sección 2). El reparto es proporcional; algunos casos:
+
+| | 60 minutos | 80 minutos | 120 minutos |
+|---|---|---|---|
+| **Exposición:** inicio, motivaciones, definiciones, ejemplos, exploradores, **revisión de los talleres** y solución del desafío | 37 a 45 | 50 a 60 | 75 a 90 |
+| **Trabajo de los estudiantes:** talleres e intento del desafío | el resto | el resto | el resto |
+| Lo que suele caber | 1 o 2 temas, 1 o 2 talleres | 2 o 3 temas, 2 o 3 talleres | 3 o 4 temas, 3 o 4 talleres |
+
+Para otra duración: exposición, entre 62 % y 75 %.
 
 - Separe en la lista el trabajo y la revisión de cada taller, y el intento y la solución del desafío. Así se puede comprobar
   el reparto.
 - Estime 2 a 5 minutos por pregunta, y 5 a 10 para revisar un taller de 4 preguntas.
 - Si no cabe, **quite preguntas; no achique los tiempos**: un tiempo irreal no le sirve al profesor.
 - Una clase de ejercitación puede tener más trabajo que exposición. Acuérdelo con el profesor.
-- Si agrega o quita contenido, ajuste la distribución, el total y el tiempo del taller, que deben coincidir. Si la clase
-  dura otra cosa, use esa duración (`revisar_leccion.py --minutos N`).
+- Si agrega o quita contenido, ajuste la distribución, el total y el tiempo del taller, que deben coincidir. Compruébelo
+  con `revisar_leccion.py --minutos N`.
 
 ## 7. Lenguaje
 

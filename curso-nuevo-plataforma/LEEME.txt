@@ -6,7 +6,7 @@ EMPEZAR
 1. Descomprima el paquete en una carpeta suya.
 2. Abra con doble clic UnidadI/clase101.html. Es una lección corta y completa: recórrala con las flechas.
    Los botones «Solución» y «Tiempos» los ve solo el profesor.
-3. Complete plan.md: programa, lista de lecciones y duración de las clases.
+3. Complete plan.md: programa, lista de lecciones y cuántos minutos dura cada una (hasta 120).
 4. UnidadI/clase102.html es una lección en blanco. Cópiela para cada lección nueva.
 
 QUÉ HAY

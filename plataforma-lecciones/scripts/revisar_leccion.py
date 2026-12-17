@@ -7,8 +7,8 @@ Uso:
 ERROR: hay que corregirlo. AVISO: conviene mirarlo; puede ser intencional.
 Las lecciones cuya portada lleva la clase «mate-verano» se revisan con las reglas completas de ese formato; las demás,
 solo con las comunes a todos los cursos. No mide si las diapositivas caben (medir_diapositivas.py) ni revisa la
-matemática. La clase dura 80 minutos en los módulos de verano (VeranoI, …) y 60 en los demás; --minutos N usa otra
-duración. Devuelve 1 si hay algún ERROR.
+matemática. --minutos N es la duración planeada de la clase (máximo recomendado: 120); sin ella, solo comprueba que los
+tiempos sumen el total que dice la propia lección. Devuelve 1 si hay algún ERROR.
 """
 import json
 import re
@@ -16,6 +16,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+MAXIMO = 120   # minutos de una clase
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 PROHIBIDAS = {"link", "meta", "form", "object", "embed", "base", "frame", "frameset", "applet"}
 ANFITRIONES = {"example", "examples", "exercise", "exercises", "challenge", "taller", "solo-docente"}
@@ -108,8 +109,6 @@ def revisar(ruta, minutos=None):
         fuente = CABECERA_PAQUETE.sub(lambda m: "\n" * m.group(0).count("\n"), fuente)
     # El paquete de la Unidad II de VeranoI lleva paquete.json: al integrarlo no se aceptan scripts ni estilos.
     paquete_verano = (ruta.resolve().parent.parent / "paquete.json").is_file()
-    de_verano = paquete_verano or any(p.startswith("Verano") for p in ruta.resolve().parts)
-    minutos = minutos or (80 if de_verano else 60)
     arbol = Arbol()
     arbol.feed(fuente)
     arbol.close()
@@ -201,6 +200,8 @@ def revisar(ruta, minutos=None):
                 error(n.linea, f"no se admite el atributo «{nombre}»")
             if re.sub(r"\s", "", valor).lower().startswith("javascript:"):
                 error(n.linea, f"dirección no admitida en «{nombre}»")
+        if n.id.startswith("solucion-") and not any(es_docente(a) for a in [n, *n.ancestros()]):
+            error(n.linea, f"«{n.id}» está a la vista, pero los id «solucion-…» son de contenido oculto: use otro nombre")
         if RESERVADO.match(n.id) and not CONOCIDO.match(n.id):
             error(n.linea, f"el id «{n.id}» usa un comienzo reservado")
         if n.tag == "div" and "proof" in n.clases and n.padre:
@@ -234,7 +235,9 @@ def revisar(ruta, minutos=None):
         soluciones += any(x.id == f"respuestas-taller-{sufijo}" for x in secciones)
         if soluciones != 1:
             error(s.linea, f"el taller {sufijo} debe tener una sola solución (tiene {soluciones})")
-    if not 1 <= talleres <= 5:
+    if talleres == 0:
+        aviso(0, "no hay talleres: se recomiendan, pero es decisión del profesor")
+    elif talleres > 5:
         aviso(0, f"la lección tiene {talleres} talleres (lo normal es entre 1 y 5)")
     for s in secciones:
         if "solo-docente" in s.clases and s.id not in {n.id for n in privados}:
@@ -246,18 +249,26 @@ def revisar(ruta, minutos=None):
 
     tiempos = next((n for n in nodos if n.id == "distribucion-tiempo"), None)
     if tiempos is None:
-        error(0, "falta id=\"distribucion-tiempo\"")
+        error(0, "faltan los tiempos sugeridos en la diapositiva de contenidos (id=\"distribucion-tiempo\"): son obligatorios")
     else:
+        total = re.search(r"Total: (\d+) min", tiempos.texto())
+        if total is None:
+            error(tiempos.linea, "falta «Total: N min» en los tiempos")
+        elif minutos and int(total.group(1)) != minutos:
+            error(tiempos.linea, f"la lección dice que dura {total.group(1)} min, no {minutos}")
+        minutos = minutos or (int(total.group(1)) if total else 0)
+        if minutos > MAXIMO:
+            aviso(tiempos.linea, f"la clase dura {minutos} min, más del máximo de {MAXIMO}: confírmelo con el profesor o divídala en dos")
         partes = [int(m.group(1)) for n in tiempos.todos() if n.tag == "li" for m in [re.match(r"(\d+) min", n.texto())] if m]
-        if partes and sum(partes) != minutos:
+        if minutos and partes and sum(partes) != minutos:
             error(tiempos.linea, f"los tiempos suman {sum(partes)}, no {minutos}")
         reparto = re.search(r"(\d+) (?:min )?de exposición.*?(\d+) (?:min )?de trabajo", tiempos.texto())
         if reparto:
             expo, trabajo = int(reparto.group(1)), int(reparto.group(2))
-            if expo + trabajo != minutos:
+            if minutos and expo + trabajo != minutos:
                 error(tiempos.linea, f"exposición ({expo}) y trabajo ({trabajo}) no suman {minutos}")
             desde, hasta = round(minutos * 0.62), round(minutos * 0.75)   # de 50 a 60 en una clase de 80
-            if not desde <= expo <= hasta:
+            if minutos and not desde <= expo <= hasta:
                 aviso(tiempos.linea, f"la exposición dura {expo} min (lo normal es de {desde} a {hasta}, salvo clases de ejercitación)")
     for n in nodos:
         if n.tag == "details" and "docente-plegable" in n.clases:

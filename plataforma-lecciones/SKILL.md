@@ -1,6 +1,6 @@
 ---
 name: plataforma-lecciones
-description: Crear, editar y revisar lecciones y módulos de la Plataforma del Instituto de Matemáticas (archivos claseNNN.html con diapositivas Reveal.js en data/Facultad/Modulo/UnidadX, o un paquete sin servidor con carpetas assets/ y UnidadX/). Úsela siempre que alguien pida cambiar, escribir, acortar, unir, dividir, renumerar o revisar una clase, lección, diapositiva, taller, desafío, ejercicio, solución, tiempo de clase, dibujo SVG o interactivo de un curso (VeranoI, IntroMate, Álgebra, CalcI, MatI, MatII, MatIII, etc.), diga que una diapositiva se desborda o no cabe, o quiera agregar un curso nuevo, aunque no nombre la Plataforma. No es para la aplicación PHP, los usuarios ni el despliegue.
+description: Crear, editar y revisar lecciones y módulos de la Plataforma del Instituto de Matemáticas (archivos claseNNN.html con diapositivas Reveal.js en data/Facultad/Modulo/UnidadX, o un paquete sin servidor con carpetas assets/ y UnidadX/). Úsela siempre que alguien pida cambiar, escribir, acortar, unir, dividir, renumerar, revisar o pasar al formato nuevo una clase, lección, diapositiva, taller, desafío, ejercicio, solución, tiempo de clase, dibujo SVG o interactivo de un curso (VeranoI, IntroMate, Álgebra, CalcI, MatI, MatII, MatIII, etc.), diga que una diapositiva se desborda o no cabe, o quiera agregar un curso nuevo, aunque no nombre la Plataforma. No es para la aplicación PHP, los usuarios ni el despliegue.
 license: CC BY-NC-SA 4.0 (textos) y MIT (código y plantillas). Ver LICENCIA.md
 ---
 
@@ -28,7 +28,9 @@ Después mire el **formato** de la lección:
 - **Formato nuevo:** la portada es `<section id="title-slide" class="mate-verano">`. Valen todas las reglas de esta skill.
   Es el punto de partida de los cursos nuevos.
 - **Otro formato** (la mayoría de los cursos): valen las reglas marcadas «todos los cursos» en las referencias. En lo
-  demás, siga a las lecciones vecinas del mismo curso. No la convierta al formato nuevo sin que se lo pidan.
+  demás, siga a las lecciones vecinas del mismo curso. No la convierta al formato nuevo sin que se lo pidan;
+  si se lo piden, siga [references/convertir.md](references/convertir.md): ahí la estructura completa se recomienda, pero
+  la persona puede querer solo el formato. Los tiempos sugeridos van siempre.
 
 ## 2. Qué leer
 
@@ -39,14 +41,24 @@ Lea lo que corresponda a la tarea **antes** de editar:
 | Cualquier cambio en el HTML de una lección | [references/formato.md](references/formato.md): código de cada elemento, fórmulas, listas, tamaño |
 | Escribir o rehacer contenido; talleres, desafíos, tiempos | [references/redaccion.md](references/redaccion.md) |
 | Dibujos, portada del curso, scripts, GeoGebra, interactivos | [references/dibujos-interactivos.md](references/dibujos-interactivos.md) |
+| Pasar una lección antigua al formato nuevo | [references/convertir.md](references/convertir.md), y también formato, redacción y dibujos |
 | Curso nuevo; agregar, quitar, unir o renumerar lecciones; guías y evaluaciones | [references/modulos.md](references/modulos.md) |
 | Pruebas, Git, registro de tiempos, paquete para otra persona | [references/repositorio.md](references/repositorio.md) |
 
-**Duración de la clase:** 80 minutos en los módulos de verano (`VeranoI`, …) y **60 en todos los demás**.
+**Duración de la clase: pregúntela siempre**, antes de escribir, rehacer o convertir una lección: «¿Cuántos minutos durará esta
+clase?». No la suponga ni la copie de otra: en un mismo curso, una puede durar 60 y otra, 120. De ella dependen cuántos temas y
+talleres caben.
+
+- Pregunte **por cada lección**. Si `plan.md` trae una duración, propóngala, pero confírmela.
+- **El máximo es 120 minutos.** Si le piden más, avise que lo supera y proponga dividirla en dos lecciones. Siga con más de 120
+  solo si la persona lo confirma después del aviso.
+- En un cambio puntual no hace falta preguntar: se mantiene la duración escrita en «Tiempos sugeridos», salvo que el cambio
+  altere los tiempos.
 
 Para una lección nueva, mire [assets/clase999.html](assets/clase999.html) (un ejemplo corto y completo, con GeoGebra) y
 parta de [assets/clase-en-blanco.html](assets/clase-en-blanco.html), cambiando cada `NNN`. Los dos archivos vienen con esta
-skill, no con la Plataforma. Si el curso ya tiene lecciones, use una de ellas como modelo. Para una diapositiva nueva, copie una parecida de la misma unidad y cambie **todos** sus `id`.
+skill, no con la Plataforma. Si el curso ya tiene lecciones, use una de ellas como modelo. Para una
+diapositiva nueva, copie una parecida de la misma unidad y cambie **todos** sus `id`.
 
 ## 3. Cómo trabajar
 
@@ -68,7 +80,7 @@ skill, no con la Plataforma. Si el curso ya tiene lecciones, use una de ellas co
 Los programas están en `scripts/` de esta skill. No modifican archivos.
 
 ```bash
-python3 scripts/revisar_leccion.py RUTA/claseNNN.html        # reglas: etiquetas, id, soluciones, tiempos, recursos
+python3 scripts/revisar_leccion.py --minutos N RUTA/claseNNN.html   # reglas; N es la duración que dijo la persona
 python3 scripts/medir_diapositivas.py RUTA/claseNNN.html     # ¿caben las diapositivas con todo abierto?
 python3 scripts/medir_diapositivas.py RUTA/claseNNN.html --ver ID_DIAPOSITIVA salida.png   # verla
 ```

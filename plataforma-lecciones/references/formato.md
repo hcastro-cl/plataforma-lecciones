@@ -85,7 +85,7 @@ En los otros cursos la clase suele ser `slide level3 frame`, sin `mate-verano`. 
 
 ## 5. Tiempos
 
-Van al final de la diapositiva de contenidos, exactamente una vez:
+**Obligatorios en toda lección.** Van al final de la diapositiva de contenidos, exactamente una vez:
 
 ```html
 <details id="distribucion-tiempo" class="docente-plegable">
@@ -94,7 +94,7 @@ Van al final de la diapositiva de contenidos, exactamente una vez:
     <li>3 min: inicio y contenidos</li>
     <li>6 min: Taller 1: trabajo</li>
     <li>4 min: Taller 1: revisión</li>
-    <!-- … hasta sumar 60, u 80 en los módulos de verano -->
+    <!-- … hasta sumar la duración de esta clase (en el ejemplo, 60) -->
   </ul>
   <p><strong>Total: 60 min</strong>: 42 de exposición y 18 de trabajo de los estudiantes.</p>
 </details>
@@ -103,7 +103,8 @@ Van al final de la diapositiva de contenidos, exactamente una vez:
 - El texto del botón no lleva números ni «(docente)». Sin `open`.
 - **Ningún texto visible dice «N min» o «N minutos»**, tampoco un problema: las pruebas lo toman por un tiempo filtrado.
   Cambie la unidad o la redacción («un tercio de hora», «1200 segundos»).
-- No use `id` que empiecen con `distribucion-`, `tiempo-` o `respuestas-taller-` para otra cosa.
+- No use `id` que empiecen con `distribucion-`, `tiempo-` o `respuestas-taller-` para otra cosa. Tampoco `solucion-…` ni
+  `…-solucion` en algo que los estudiantes ven: son nombres de contenido oculto, y las pruebas lo toman por una filtración.
 
 ## 6. Talleres
 
@@ -130,8 +131,8 @@ Van al final de la diapositiva de contenidos, exactamente una vez:
 </section>
 ```
 
-El `id` lleva el número de la lección y el del taller. Entre 1 y 5 talleres por lección, cada uno con su tiempo y **una
-sola** solución.
+El `id` lleva el número de la lección y el del taller. Hasta 5 talleres por lección; se recomiendan, pero el profesor puede no
+querer ninguno. Cada uno lleva su tiempo y **una sola** solución.
 
 **Si la solución abierta cabe, va en la misma diapositiva.** Si le falta poco (menos de 50 de alto), ajústela (sección 10).
 Solo si no cabe, quítela de ahí y póngala en la siguiente. Fuera del bloque plegable, esa diapositiva lleva solo el título:

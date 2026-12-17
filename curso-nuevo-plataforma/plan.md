@@ -6,7 +6,7 @@ Complete lo que está entre corchetes. El asistente de IA lee este archivo antes
 
 - **Curso:** [nombre]
 - **Carreras y semestre:** [carreras]
-- **Duración de cada clase:** 60 minutos
+- **Duración habitual de una clase:** [minutos, hasta 120]. La de cada lección va en la tabla: puede ser distinta.
 - **Trato al estudiante:** tú (por ejemplo, «Calcula…») [o usted]
 - **Qué saben los estudiantes al empezar:** [contenidos previos]
 - **Notación del curso:** [por ejemplo: decimales con coma; intervalos como ]a, b[ o (a, b)]
@@ -26,10 +26,10 @@ Contenidos mínimos, según el programa oficial:
 
 ## Lecciones
 
-| Archivo | Título | Contenidos | Estado |
-|---|---|---|---|
-| clase101 | Promedio | Lección de ejemplo: reemplácela por la primera de su curso | Ejemplo |
-| clase102 | [Título] | [Contenidos] | En blanco |
+| Archivo | Título | Minutos | Contenidos | Estado |
+|---|---|---|---|---|
+| clase101 | Promedio | 60 | Lección de ejemplo: reemplácela por la primera de su curso | Ejemplo |
+| clase102 | [Título] | [Minutos] | [Contenidos] | En blanco |
 
 La última lección de cada unidad suele ser de ejercitación.
 
