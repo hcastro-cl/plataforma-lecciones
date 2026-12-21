@@ -126,6 +126,16 @@ Sirven para algo hecho con JavaScript propio, sin GeoGebra ni internet. Son una 
   simple y SVG, sin bibliotecas, con la hoja de estilos del curso, `<output aria-live>`, `<noscript>` y
   controles con `<label>`.
 - Debe mostrar algo útil antes de mover nada, porque no todos lo tocarán.
+- **Fórmulas:** puede usar el MathJax local de la Plataforma (no es internet). En el `<head>`, antes de cargarlo:
+  `window.MathJax = { loader: { paths: { fonts: 'RAIZ/mathjax-fonts' } }, output: { font: 'mathjax-stix2', linebreaks: { inline: false } }, options: { menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false } } }, startup: { typeset: false, ready: … } }`
+  y `<script defer src="RAIZ/mathjax/tex-svg.js">`, con `RAIZ` igual que en el enlace a `style.css`. Componga solo la
+  lectura: `MathJax.typesetClear([el])`, cambie el contenido y `MathJax.typesetPromise([el])`, en cadena y solo con el
+  último cambio. Muestre una versión en texto mientras MathJax no carga, y no componga en cada cuadro de una animación.
+  **Apague la lectura por voz** (`menuOptions` de arriba): usa un *worker*, que no arranca en el iframe con `sandbox`, y
+  `typesetPromise` queda sin resolver: la primera fórmula se ve, pero ya no cambia. Avise cuando MathJax esté listo con
+  `startup.ready` (`defaultReady()` y luego `MathJax.startup.promise.then(…)`), no desde `pageReady`. Pruébelo moviendo
+  los controles, no solo mirando la primera imagen.
+  Ejemplos: `funciones-trig.html` y `ecuaciones-trig.html` de `IntroMate/UnidadIII/interactivos`.
 - `style.css` limita el alto de los SVG del interactivo a 155px. Para uno más alto, use en ese SVG
   `style="max-height: none; height: 340px;"`.
 - Pruebe los extremos de cada control.

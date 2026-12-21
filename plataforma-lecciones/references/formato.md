@@ -185,6 +185,8 @@ Los dos son opcionales: pregunte antes si van (SKILL.md, sección 2).
 
 - Use siempre `spaced-list` con `--spacing`; sin ella los ítems de un ejemplo quedan muy separados.
 - Para ítems cortos, `two-columns` o `three-columns`. Se llenan de arriba abajo y luego de izquierda a derecha.
+- Texto y figura lado a lado: `<div class="texto-figura" style="--ancho: 44%;">` con el párrafo primero y la figura
+  después (`<p><img data-src="..." alt="..."></p>`, sin ancho en la imagen: llena `--ancho`, 40% si no se da).
 - Las respuestas repiten la estructura de las preguntas. Para citar un ítem diga «la segunda frase», no una letra.
 - Tablas de verdad: `<table class="tv-table">`.
 
@@ -197,7 +199,7 @@ ajustar una, en este orden:
 2. Pase ítems cortos a columnas.
 3. Junte las listas: `--spacing: 0.1em`.
 4. Achique un poco el bloque: `style="font-size: 0.94em;"`. No baje mucho de ahí: se proyecta.
-5. Achique la figura.
+5. Ponga la figura al lado del texto (`texto-figura`) o achíquela.
 6. Divida: definición o teorema en una diapositiva, ejemplo con su solución en la siguiente. No separe un mismo concepto
    si cabe en una.
 

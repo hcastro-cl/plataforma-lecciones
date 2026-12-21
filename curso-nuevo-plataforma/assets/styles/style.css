@@ -379,6 +379,31 @@ details.solution > summary {
     padding-bottom: var(--gap, 2em);
 }
 
+/* Texto y figura lado a lado, para que la figura no ocupe alto propio. El último hijo es la figura; su ancho va en
+   --ancho (40% si no se da) y la imagen lo llena, también dentro del envoltorio que agrega la ampliación de imágenes.
+   No se apila en pantallas angostas: Reveal escala la diapositiva entera, y apilar haría crecer el alto hasta
+   desbordarla. */
+.reveal .texto-figura {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+}
+
+.reveal .texto-figura > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.reveal .texto-figura > :last-child {
+    flex: 0 0 var(--ancho, 40%);
+    text-align: center;
+}
+
+.reveal .texto-figura > :last-child img,
+.reveal .texto-figura > :last-child .image-zoom-wrapper {
+    width: 100%;
+}
+
 /* Solo en pantallas angostas: al imprimir, el navegador puede medir con el ancho del papel y apilaría las columnas. */
 @media screen and (max-width: 900px) {
 
@@ -770,6 +795,13 @@ body.instmat-interactivo {
     display: block;
     width: 100%;
     max-height: 155px;
+}
+
+/* Las fórmulas de MathJax también son SVG: van en la línea, con el tamaño que les da MathJax. */
+.instmat-interactivo mjx-container svg {
+    display: inline;
+    width: auto;
+    max-height: none;
 }
 
 .instmat-interactivo output {
